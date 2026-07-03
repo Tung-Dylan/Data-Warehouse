@@ -1,0 +1,2380 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/21/2026 9:44:05 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LAPTOP-DGNM072L"
+  DTS:CreatorName="LAPTOP-DGNM072L\MinhPhuc"
+  DTS:DTSID="{A5961B7C-AF57-4441-A9FB-001BBBD34CBB}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="1066"
+  DTS:ObjectName="DimCategoryPackage"
+  DTS:PackageType="5"
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{06E45968-58FB-423E-B043-B5A3D7936F3E}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.sakila]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{29DB4FFA-7729-4370-9516-0F47A1AABBCC}"
+      DTS:ObjectName="localhost.sakila">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=sakila;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package-{29DB4FFA-7729-4370-9516-0F47A1AABBCC}localhost.sakila;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.sakilaDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{3296AF8E-29EA-43C9-87E8-AC65E787D9C6}"
+      DTS:ObjectName="localhost.sakilaDW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=sakilaDW;Provider=SQLOLEDB.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{3296AF8E-29EA-43C9-87E8-AC65E787D9C6}localhost.sakilaDW;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{127F5AFF-C8A7-4442-AFB7-C450E19B5F0E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="DimCategoryDeleteRows">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E3EAEA89-F0B9-437B-BA8D-B3B36F93BA11}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="DimCategoryInsertRows">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B8CAF586-56A5-48EA-9FB7-6AB66858DEC3}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="DimCategoryUpdateRows">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8AA1EB9E-BA90-4923-A22B-6F791C10C491}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="LastETLTime">
+      <DTS:VariableValue
+        DTS:DataType="7">4/21/2026 10:00:49 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{60A10F94-A192-40A9-8B96-AE735F750F62}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="StartTime">
+      <DTS:VariableValue
+        DTS:DataType="7">4/21/2026 10:01:43 PM</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DimCategory Container"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{c7f05bda-99f0-4501-941b-9ea7da8700b8}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DimCategory Container">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\DimCategory Container\DimCategory_Delete"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{47c30586-1fa9-49a2-b9c1-3f031a432236}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DimCategory_Delete"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\DimCategory Container\DimCategory_Delete\Lookup"
+                  componentClassID="Microsoft.Lookup"
+                  contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+                  description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+                  name="Lookup"
+                  usesDispositions="true"
+                  version="6">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the SQL statement that generates the lookup table."
+                      expressionType="Notify"
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[DimCategory]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                      expressionType="Notify"
+                      name="SqlCommandParam"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[DimCategory]) [refTable]
+where [refTable].[CategoryAlternateKey] = ?</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the type of connection used to access the reference dataset."
+                      name="ConnectionType"
+                      typeConverter="LookupConnectionType">0</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the cache type of the lookup table."
+                      name="CacheType"
+                      typeConverter="CacheType">0</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                      name="NoMatchBehavior"
+                      typeConverter="LookupNoMatchBehavior">1</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                      name="NoMatchCachePercentage">0</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                      name="MaxMemoryUsage">25</property>
+                    <property
+                      dataType="System.Int64"
+                      description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                      name="MaxMemoryUsage64">25</property>
+                    <property
+                      dataType="System.String"
+                      description="Indicates whether to reference metadata in an XML format."
+                      name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="CategoryKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CategoryAlternateKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Name" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1258"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                      name="ParameterMap">#{Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[category_id]};</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                      name="TreatDuplicateKeysAsError">false</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\DimCategory Container\DimCategory_Delete\Lookup.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakilaDW]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakilaDW]"
+                      description="Connection manager used to access lookup data."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\DimCategory Container\DimCategory_Delete\Lookup.Inputs[Lookup Input]"
+                      name="Lookup Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\Lookup.Inputs[Lookup Input].Columns[category_id]"
+                          cachedDataType="i4"
+                          cachedName="category_id"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[category_id]">
+                          <properties>
+                            <property
+                              dataType="System.String"
+                              description="Specifies the column in the reference table that a column joins."
+                              name="JoinToReferenceColumn">CategoryAlternateKey</property>
+                            <property
+                              dataType="System.Null"
+                              description="Specifies the column in the reference table from which a column is copied."
+                              name="CopyFromReferenceColumn" />
+                          </properties>
+                        </inputColumn>
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Delete\Lookup.Outputs[Lookup Match Output]"
+                      errorOrTruncationOperation="Lookup"
+                      exclusionGroup="1"
+                      name="Lookup Match Output"
+                      synchronousInputId="Package\DimCategory Container\DimCategory_Delete\Lookup.Inputs[Lookup Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Delete\Lookup.Outputs[Lookup No Match Output]"
+                      description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                      exclusionGroup="1"
+                      name="Lookup No Match Output"
+                      synchronousInputId="Package\DimCategory Container\DimCategory_Delete\Lookup.Inputs[Lookup Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Delete\Lookup.Outputs[Lookup Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Lookup Error Output"
+                      synchronousInputId="Package\DimCategory Container\DimCategory_Delete\Lookup.Inputs[Lookup Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Command"
+                  componentClassID="Microsoft.OLEDBCommand"
+                  contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+                  description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+                  name="OLE DB Command"
+                  usesDispositions="true"
+                  version="2">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      expressionType="Notify"
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">DELETE FROM DimCategory WHERE CategoryAlternateKey = ?</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Command.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakilaDW]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakilaDW]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Command.Inputs[OLE DB Command Input]"
+                      errorOrTruncationOperation="Command Execution"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Command Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Command.Inputs[OLE DB Command Input].Columns[category_id]"
+                          cachedDataType="i4"
+                          cachedName="category_id"
+                          externalMetadataColumnId="Package\DimCategory Container\DimCategory_Delete\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[category_id]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                          dataType="i4"
+                          name="Param_0">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">17</property>
+                          </properties>
+                        </externalMetadataColumn>
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Command.Outputs[OLE DB Command Output]"
+                      exclusionGroup="1"
+                      name="OLE DB Command Output"
+                      synchronousInputId="Package\DimCategory Container\DimCategory_Delete\OLE DB Command.Inputs[OLE DB Command Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Command.Outputs[OLE DB Command Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Command Error Output"
+                      synchronousInputId="Package\DimCategory Container\DimCategory_Delete\OLE DB Command.Inputs[OLE DB Command Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE DB Source"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[DimCategory]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT *
+FROM cdc.dbo_Category_CT
+WHERE __$operation = 1;</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakila]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakila]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$start_lsn]"
+                          dataType="bytes"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$start_lsn]"
+                          length="10"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$start_lsn]"
+                          name="__$start_lsn"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$end_lsn]"
+                          dataType="bytes"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$end_lsn]"
+                          length="10"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$end_lsn]"
+                          name="__$end_lsn"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$seqval]"
+                          dataType="bytes"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$seqval]"
+                          length="10"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$seqval]"
+                          name="__$seqval"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$operation]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$operation]"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$operation]"
+                          name="__$operation"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$update_mask]"
+                          dataType="bytes"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$update_mask]"
+                          length="128"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$update_mask]"
+                          name="__$update_mask"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[category_id]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[category_id]"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[category_id]"
+                          name="category_id"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[name]"
+                          codePage="1258"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                          length="25"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[name]"
+                          name="name"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_update]"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update]"
+                          name="last_update"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$command_id]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$command_id]"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$command_id]"
+                          name="__$command_id"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$start_lsn]"
+                          dataType="bytes"
+                          length="10"
+                          name="__$start_lsn" />
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$end_lsn]"
+                          dataType="bytes"
+                          length="10"
+                          name="__$end_lsn" />
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$seqval]"
+                          dataType="bytes"
+                          length="10"
+                          name="__$seqval" />
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$operation]"
+                          dataType="i4"
+                          name="__$operation" />
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$update_mask]"
+                          dataType="bytes"
+                          length="128"
+                          name="__$update_mask" />
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[category_id]"
+                          dataType="i4"
+                          name="category_id" />
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                          codePage="1258"
+                          dataType="str"
+                          length="25"
+                          name="name" />
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_update]"
+                          dataType="dbTimeStamp"
+                          name="last_update" />
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$command_id]"
+                          dataType="i4"
+                          name="__$command_id" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$start_lsn]"
+                          dataType="bytes"
+                          length="10"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$start_lsn]"
+                          name="__$start_lsn" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$end_lsn]"
+                          dataType="bytes"
+                          length="10"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$end_lsn]"
+                          name="__$end_lsn" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$seqval]"
+                          dataType="bytes"
+                          length="10"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$seqval]"
+                          name="__$seqval" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$operation]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$operation]"
+                          name="__$operation" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$update_mask]"
+                          dataType="bytes"
+                          length="128"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$update_mask]"
+                          name="__$update_mask" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[category_id]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[category_id]"
+                          name="category_id" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[name]"
+                          codePage="1258"
+                          dataType="str"
+                          length="25"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[name]"
+                          name="name" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_update]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_update]"
+                          name="last_update" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$command_id]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$command_id]"
+                          name="__$command_id" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\DimCategory Container\DimCategory_Delete\Row Count"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+                  name="Row Count">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable to hold the row count."
+                      name="VariableName">User::DimCategoryDeleteRows</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\DimCategory Container\DimCategory_Delete\Row Count.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Delete\Row Count.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\DimCategory Container\DimCategory_Delete\Row Count.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\DimCategory Container\DimCategory_Delete.Paths[Lookup Match Output]"
+                  endId="Package\DimCategory Container\DimCategory_Delete\Row Count.Inputs[Row Count Input 1]"
+                  name="Lookup Match Output"
+                  startId="Package\DimCategory Container\DimCategory_Delete\Lookup.Outputs[Lookup Match Output]" />
+                <path
+                  refId="Package\DimCategory Container\DimCategory_Delete.Paths[OLE DB Source Output]"
+                  endId="Package\DimCategory Container\DimCategory_Delete\Lookup.Inputs[Lookup Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\DimCategory Container\DimCategory_Delete\OLE DB Source.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\DimCategory Container\DimCategory_Delete.Paths[Row Count Output 1]"
+                  endId="Package\DimCategory Container\DimCategory_Delete\OLE DB Command.Inputs[OLE DB Command Input]"
+                  name="Row Count Output 1"
+                  startId="Package\DimCategory Container\DimCategory_Delete\Row Count.Outputs[Row Count Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\DimCategory Container\DimCategory_Insert_Update"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{45a068c2-ca55-4808-9636-628e2b8baad4}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DimCategory_Insert_Update"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Destination"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="Insert Destination"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[DimCategory]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">0</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Destination.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakilaDW]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakilaDW]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input].Columns[CategoryID]"
+                          cachedDataType="i4"
+                          cachedName="CategoryID"
+                          externalMetadataColumnId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[CategoryAlternateKey]"
+                          lineageId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[CategoryID]" />
+                        <inputColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input].Columns[Name]"
+                          cachedCodepage="1258"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="Name"
+                          externalMetadataColumnId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Name]"
+                          lineageId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[Name]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[CategoryKey]"
+                          dataType="i4"
+                          name="CategoryKey" />
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[CategoryAlternateKey]"
+                          dataType="i4"
+                          name="CategoryAlternateKey" />
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Name]"
+                          codePage="1258"
+                          dataType="str"
+                          length="50"
+                          name="Name" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Destination.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Row Count"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+                  name="Insert Row Count">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable to hold the row count."
+                      name="VariableName">User::DimCategoryInsertRows</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Row Count.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Row Count.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Row Count.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Command"
+                  componentClassID="Microsoft.OLEDBCommand"
+                  contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+                  description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+                  name="OLE DB Command"
+                  usesDispositions="true"
+                  version="2">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      expressionType="Notify"
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimCategory] SET [Name] = ? WHERE [CategoryAlternateKey] = ?</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Command.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakilaDW]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakilaDW]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input]"
+                      errorOrTruncationOperation="Command Execution"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Command Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input].Columns[CategoryID]"
+                          cachedDataType="i4"
+                          cachedName="CategoryID"
+                          externalMetadataColumnId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                          lineageId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[CategoryID]" />
+                        <inputColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input].Columns[Name]"
+                          cachedCodepage="1258"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="Name"
+                          externalMetadataColumnId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                          lineageId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[Name]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                          codePage="1258"
+                          dataType="str"
+                          length="50"
+                          name="Param_0">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">65</property>
+                          </properties>
+                        </externalMetadataColumn>
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                          dataType="i4"
+                          name="Param_1">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">81</property>
+                          </properties>
+                        </externalMetadataColumn>
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Command.Outputs[OLE DB Command Output]"
+                      exclusionGroup="1"
+                      name="OLE DB Command Output"
+                      synchronousInputId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Command.Outputs[OLE DB Command Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Command Error Output"
+                      synchronousInputId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE DB Source"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[StgDimCategory]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT * FROM StgDimCategory WHERE LastUpdate &gt; ISNULL(?, '1900-01-01');</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">0</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping">"LastETLTime:Input",{6F16BDC6-C1DD-4D77-BDFD-C48A87954670};</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakilaDW]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakilaDW]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[CategoryID]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CategoryID]"
+                          lineageId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[CategoryID]"
+                          name="CategoryID"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[Name]"
+                          codePage="1258"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Name]"
+                          length="50"
+                          lineageId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[Name]"
+                          name="Name"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[LastUpdate]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[LastUpdate]"
+                          lineageId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[LastUpdate]"
+                          name="LastUpdate"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CategoryID]"
+                          dataType="i4"
+                          name="CategoryID" />
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Name]"
+                          codePage="1258"
+                          dataType="str"
+                          length="50"
+                          name="Name" />
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[LastUpdate]"
+                          dataType="dbTimeStamp"
+                          name="LastUpdate" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CategoryID]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CategoryID]"
+                          name="CategoryID" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Name]"
+                          codePage="1258"
+                          dataType="str"
+                          length="50"
+                          lineageId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Name]"
+                          name="Name" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[LastUpdate]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[LastUpdate]"
+                          name="LastUpdate" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension"
+                  componentClassID="Microsoft.SCD"
+                  contactInfo="Slowly Changing Dimension;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+                  description="Updates a SQL Server Analysis Services data warehouse dimension. Update dimension records that are already present and  insert dimension records that aren't. For example, update the DimProduct table of the AdventureWorksDW OLAP database with data from the Products table in the AdventureWorks OLTP database."
+                  name="Slowly Changing Dimension"
+                  version="3">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the SELECT statement used to create a schema rowset."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [CategoryAlternateKey], [Name] FROM [dbo].[DimCategory]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the WHERE clause in the SELECT statement that selects the current row among rows with identical business keys."
+                      name="CurrentRowWhere"></property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether historical attribute updates are directed to the transformation output for changing attribute updates."
+                      name="UpdateChangingAttributeHistory">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the transformation fails when columns with fixed attributes contain changes."
+                      name="FailOnFixedAttributeChange">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the column name for the inferred member."
+                      name="InferredMemberIndicator"></property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether inferred member updates are detected."
+                      name="EnableInferredMember">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the transformation fails when a lookup of an existing record fails."
+                      name="FailOnLookupFailure">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies that all rows in the input are new or the transformation detects the change type."
+                      name="IncomingRowChangeType"
+                      typeConverter="IncomingRowChangeType">1</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Connections[LookupConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakilaDW]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakilaDW]"
+                      description="Defines the connection to use for lookups in the dimension table"
+                      name="LookupConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]"
+                      name="Slowly Changing Dimension Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[CategoryID]"
+                          cachedDataType="i4"
+                          cachedName="CategoryID"
+                          externalMetadataColumnId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[CategoryAlternateKey]"
+                          lineageId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[CategoryID]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              name="ColumnType"
+                              typeConverter="ColumnType">1</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[Name]"
+                          cachedCodepage="1258"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="Name"
+                          externalMetadataColumnId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[Name]"
+                          lineageId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[Name]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              name="ColumnType"
+                              typeConverter="ColumnType">2</property>
+                          </properties>
+                        </inputColumn>
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[CategoryAlternateKey]"
+                          dataType="i4"
+                          name="CategoryAlternateKey" />
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[Name]"
+                          codePage="1258"
+                          dataType="str"
+                          length="50"
+                          name="Name" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Outputs[Unchanged Output]"
+                      description="Unchanged rows"
+                      exclusionGroup="1"
+                      name="Unchanged Output"
+                      synchronousInputId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Outputs[New Output]"
+                      description="New rows"
+                      exclusionGroup="1"
+                      name="New Output"
+                      synchronousInputId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Outputs[Fixed Attribute Output]"
+                      description="Rows with changes in columns tagged FixedAttribute"
+                      exclusionGroup="1"
+                      name="Fixed Attribute Output"
+                      synchronousInputId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Outputs[Changing Attribute Updates Output]"
+                      description="These rows contain new information for ChangingAttribute (Type 1) column changes"
+                      exclusionGroup="1"
+                      name="Changing Attribute Updates Output"
+                      synchronousInputId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Outputs[Historical Attribute Inserts Output]"
+                      description="HistoricalAttribute (Type 2) changes result in these new rows"
+                      exclusionGroup="2"
+                      name="Historical Attribute Inserts Output"
+                      synchronousInputId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Outputs[Inferred Member Updates Output]"
+                      description="Information to update unpopulated initial dimension row"
+                      exclusionGroup="1"
+                      name="Inferred Member Updates Output"
+                      synchronousInputId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\DimCategory Container\DimCategory_Insert_Update\Update Row Count"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+                  name="Update Row Count">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable to hold the row count."
+                      name="VariableName">User::DimCategoryUpdateRows</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\Update Row Count.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\DimCategory Container\DimCategory_Insert_Update\Update Row Count.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\DimCategory Container\DimCategory_Insert_Update\Update Row Count.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\DimCategory Container\DimCategory_Insert_Update.Paths[Changing Attribute Updates Output]"
+                  endId="Package\DimCategory Container\DimCategory_Insert_Update\Update Row Count.Inputs[Row Count Input 1]"
+                  name="Changing Attribute Updates Output"
+                  startId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Outputs[Changing Attribute Updates Output]" />
+                <path
+                  refId="Package\DimCategory Container\DimCategory_Insert_Update.Paths[New Output]"
+                  endId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Row Count.Inputs[Row Count Input 1]"
+                  name="New Output"
+                  startId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Outputs[New Output]" />
+                <path
+                  refId="Package\DimCategory Container\DimCategory_Insert_Update.Paths[OLE DB Source Output]"
+                  endId="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\DimCategory Container\DimCategory_Insert_Update.Paths[Row Count Output 1]"
+                  endId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input]"
+                  name="Row Count Output 1"
+                  startId="Package\DimCategory Container\DimCategory_Insert_Update\Insert Row Count.Outputs[Row Count Output 1]" />
+                <path
+                  refId="Package\DimCategory Container\DimCategory_Insert_Update.Paths[Row Count Output 11]"
+                  endId="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input]"
+                  name="Row Count Output 1"
+                  startId="Package\DimCategory Container\DimCategory_Insert_Update\Update Row Count.Outputs[Row Count Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\DimCategory Container\Get_LastETLTime_DimCategory"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{fa119602-ac9a-4817-b263-f841a580b484}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Get_LastETLTime_DimCategory"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{3296AF8E-29EA-43C9-87E8-AC65E787D9C6}"
+              SQLTask:SqlStatementSource="SELECT MAX(LastPackageRun) AS LastETLTime&#xA;FROM ControlTable&#xA;WHERE Entity = 'DimCategory'"
+              SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ResultBinding
+                SQLTask:ResultName="LastETLTime"
+                SQLTask:DtsVariableName="User::LastETLTime" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\DimCategory Container\Insert_ControlTable_DimCategory"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{5d151ad5-ac5c-4222-8217-4364f4e8d0c3}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Insert_ControlTable_DimCategory"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{3296AF8E-29EA-43C9-87E8-AC65E787D9C6}"
+              SQLTask:SqlStatementSource="DECLARE @RowsEffected INT;&#xA;DECLARE @INFO VARCHAR(50);&#xA;&#xA;DECLARE @insertRows INT;&#xA;DECLARE @updateRows INT;&#xA;DECLARE @deleteRows INT;&#xA;&#xA;SET @insertRows = ?;&#xA;SET @updateRows = ?;&#xA;SET @deleteRows = ?;&#xA;&#xA;SET @RowsEffected = &#xA;    ISNULL(@insertRows, 0) + &#xA;    ISNULL(@updateRows, 0) + &#xA;    ISNULL(@deleteRows, 0);&#xA;&#xA;IF @RowsEffected = 0&#xA;    SET @INFO = 'No changes';&#xA;ELSE&#xA;    SET @INFO = 'Load Success';&#xA;&#xA;INSERT INTO ControlTable (&#xA;    Entity,&#xA;    RowsEffected,&#xA;    INFO&#xA;)&#xA;VALUES (&#xA;    'DimCategory',&#xA;    @RowsEffected,&#xA;    @INFO&#xA;);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="NewParameterName"
+                SQLTask:DtsVariableName="User::DimCategoryInsertRows"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="0" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="NewParameterName"
+                SQLTask:DtsVariableName="User::DimCategoryUpdateRows"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="NewParameterName"
+                SQLTask:DtsVariableName="User::DimCategoryDeleteRows"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="2" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\DimCategory Container\StgDimCategory_Load"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{0080710d-022f-4e9a-b449-a7aee3f1421f}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="StgDimCategory_Load"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\DimCategory Container\StgDimCategory_Load\Derived Column"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                  name="Derived Column"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\DimCategory Container\StgDimCategory_Load\Derived Column.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\Derived Column.Inputs[Derived Column Input].Columns[name]"
+                          cachedCodepage="1258"
+                          cachedDataType="str"
+                          cachedLength="25"
+                          cachedName="name"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[name]"
+                          truncationRowDisposition="FailComponent"
+                          usageType="readWrite">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[RTRIM]([LTRIM](#{Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[name]}))</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">RTRIM(LTRIM(name))</property>
+                          </properties>
+                        </inputColumn>
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\DimCategory Container\StgDimCategory_Load\Derived Column.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\DimCategory Container\StgDimCategory_Load\Derived Column.Inputs[Derived Column Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\DimCategory Container\StgDimCategory_Load\Derived Column.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\DimCategory Container\StgDimCategory_Load\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\StgDimCategory_Load\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\StgDimCategory_Load\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Destination"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE DB Destination"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[StgDimCategory]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Destination.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakilaDW]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakilaDW]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[name]"
+                          cachedCodepage="1258"
+                          cachedDataType="str"
+                          cachedLength="25"
+                          cachedName="name"
+                          externalMetadataColumnId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Name]"
+                          lineageId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[name]" />
+                        <inputColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[last_update]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="last_update"
+                          externalMetadataColumnId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LastUpdate]"
+                          lineageId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update]" />
+                        <inputColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[category_id]"
+                          cachedDataType="i4"
+                          cachedName="category_id"
+                          externalMetadataColumnId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CategoryID]"
+                          lineageId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[category_id]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CategoryID]"
+                          dataType="i4"
+                          name="CategoryID" />
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Name]"
+                          codePage="1258"
+                          dataType="str"
+                          length="50"
+                          name="Name" />
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LastUpdate]"
+                          dataType="dbTimeStamp"
+                          name="LastUpdate" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE DB Source"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[category]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT *
+FROM category
+WHERE last_update &gt; ISNULL( ?, '1900-01-01' )</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping">"Parameter0:Input",{8AA1EB9E-BA90-4923-A22B-6F791C10C491};</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakila]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakila]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[category_id]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[category_id]"
+                          lineageId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[category_id]"
+                          name="category_id"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[name]"
+                          codePage="1258"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                          length="25"
+                          lineageId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[name]"
+                          name="name"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_update]"
+                          lineageId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update]"
+                          name="last_update"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[category_id]"
+                          dataType="i4"
+                          name="category_id" />
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                          codePage="1258"
+                          dataType="str"
+                          length="25"
+                          name="name" />
+                        <externalMetadataColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_update]"
+                          dataType="dbTimeStamp"
+                          name="last_update" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[category_id]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[category_id]"
+                          name="category_id" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[name]"
+                          codePage="1258"
+                          dataType="str"
+                          length="25"
+                          lineageId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[name]"
+                          name="name" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_update]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_update]"
+                          name="last_update" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\DimCategory Container\StgDimCategory_Load.Paths[Derived Column Output]"
+                  endId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  name="Derived Column Output"
+                  startId="Package\DimCategory Container\StgDimCategory_Load\Derived Column.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\DimCategory Container\StgDimCategory_Load.Paths[OLE DB Source Output]"
+                  endId="Package\DimCategory Container\StgDimCategory_Load\Derived Column.Inputs[Derived Column Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source.Outputs[OLE DB Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\DimCategory Container.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{6C5D0E70-396B-49F6-A695-32E8E6BB0FC5}"
+          DTS:From="Package\DimCategory Container\Get_LastETLTime_DimCategory"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\DimCategory Container\StgDimCategory_Load" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\DimCategory Container.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{D190CD5C-1511-4456-88CB-0E0A5584F8E7}"
+          DTS:From="Package\DimCategory Container\StgDimCategory_Load"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\DimCategory Container\DimCategory_Insert_Update" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\DimCategory Container.PrecedenceConstraints[Constraint 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{204cef37-87eb-4ee3-835c-b8011dc6b5fe}"
+          DTS:From="Package\DimCategory Container\DimCategory_Insert_Update"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 2"
+          DTS:To="Package\DimCategory Container\DimCategory_Delete" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\DimCategory Container.PrecedenceConstraints[Constraint 3]"
+          DTS:CreationName=""
+          DTS:DTSID="{2706c5f1-dcce-4d53-9911-f34a1e7da8bf}"
+          DTS:From="Package\DimCategory Container\DimCategory_Delete"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 3"
+          DTS:To="Package\DimCategory Container\Insert_ControlTable_DimCategory" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute SQL Task"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{fda73c1a-d741-47ec-a621-d517a6c5f800}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute SQL Task"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{3296AF8E-29EA-43C9-87E8-AC65E787D9C6}"
+          SQLTask:SqlStatementSource="USE sakilaDW;&#xA;&#xA;IF OBJECT_ID(N'[dbo].[StgDimCategory]', N'U') IS NOT NULL DROP TABLE [dbo].[StgDimCategory];&#xA;&#xA;CREATE TABLE StgDimCategory (&#xA;    CategoryID INT PRIMARY KEY,&#xA;    Name VARCHAR(50),&#xA;    LastUpdate DATETIME&#xA;);&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{5AD15AF8-64C7-4071-A289-B0F25D0FE05F}"
+      DTS:From="Package\Execute SQL Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\DimCategory Container" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="175.2,41.6"
+          Id="Package\DimCategory Container\DimCategory_Delete"
+          TopLeft="477.871429616791,122.723529265976" />
+        <NodeLayout
+          Size="212,41.6"
+          Id="Package\DimCategory Container\DimCategory_Insert_Update"
+          TopLeft="58.5551023340607,119.331092231099" />
+        <NodeLayout
+          Size="227.2,41.6"
+          Id="Package\DimCategory Container\Get_LastETLTime_DimCategory"
+          TopLeft="59.1673472333233,31.5915964746248" />
+        <NodeLayout
+          Size="237.6,41.6"
+          Id="Package\DimCategory Container\Insert_ControlTable_DimCategory"
+          TopLeft="61.9989798924124,206.589495515957" />
+        <NodeLayout
+          Size="183.2,41.6"
+          Id="Package\DimCategory Container\StgDimCategory_Load"
+          TopLeft="469.371429739193,28.4235292765567" />
+        <EdgeLayout
+          Id="Package\DimCategory Container.PrecedenceConstraints[Constraint 2]"
+          TopLeft="270.555102334061,141.827310748537">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="207.31632728273,0"
+              Start="0,0"
+              End="199.81632728273,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="199.81632728273,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DimCategory Container.PrecedenceConstraints[Constraint 3]"
+          TopLeft="565.471429616791,164.323529265976">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-384.672449724378,42.2659662499818"
+              Start="0,0"
+              End="-384.672449724378,34.7659662499818">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.1329831249909" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.1329831249909"
+                    Point2="0,21.1329831249909"
+                    Point3="-4,21.1329831249909" />
+                  <mssgle:LineSegment
+                    End="-380.672449724378,21.1329831249909" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-380.672449724378,21.1329831249909"
+                    Point2="-384.672449724378,21.1329831249909"
+                    Point3="-384.672449724378,25.1329831249909" />
+                  <mssgle:LineSegment
+                    End="-384.672449724378,34.7659662499818" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DimCategory Container.PrecedenceConstraints[Constraint]"
+          TopLeft="286.367347233323,50.8075628755907">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="183.00408250587,0"
+              Start="0,0"
+              End="175.50408250587,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="175.50408250587,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DimCategory Container.PrecedenceConstraints[Constraint 1]"
+          TopLeft="560.971429739193,70.0235292765567">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-396.416327405132,49.3075629545423"
+              Start="0,0"
+              End="-396.416327405132,41.8075629545423">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.6537814772712" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.6537814772712"
+                    Point2="0,24.6537814772712"
+                    Point3="-4,24.6537814772712" />
+                  <mssgle:LineSegment
+                    End="-392.416327405132,24.6537814772712" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-392.416327405132,24.6537814772712"
+                    Point2="-396.416327405132,24.6537814772712"
+                    Point3="-396.416327405132,28.6537814772712" />
+                  <mssgle:LineSegment
+                    End="-396.416327405132,41.8075629545423" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="711.2,314.4"
+          Size="711.2,357.6"
+          Id="Package\DimCategory Container"
+          TopLeft="112.857143097386,165.941176325134" />
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\Execute SQL Task"
+          TopLeft="435.371429207009,51.99999995442" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="516.571429207009,93.59999995442">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-48.1142861096229,72.3411763707144"
+              Start="0,0"
+              End="-48.1142861096229,64.8411763707144">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.1705881853572" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.1705881853572"
+                    Point2="0,36.1705881853572"
+                    Point3="-4,36.1705881853572" />
+                  <mssgle:LineSegment
+                    End="-44.1142861096229,36.1705881853572" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-44.1142861096229,36.1705881853572"
+                    Point2="-48.1142861096229,36.1705881853572"
+                    Point3="-48.1142861096229,40.1705881853572" />
+                  <mssgle:LineSegment
+                    End="-48.1142861096229,64.8411763707144" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DimCategory Container\DimCategory_Delete">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\DimCategory Container\DimCategory_Delete\OLE DB Command"
+          TopLeft="399.999994039536,327.999995112419" />
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\DimCategory Container\DimCategory_Delete\OLE DB Source"
+          TopLeft="404.99999396503,63.9999990463257" />
+        <NodeLayout
+          Size="112.8,41.6"
+          Id="Package\DimCategory Container\DimCategory_Delete\Lookup"
+          TopLeft="424.999993667007,144.999997839332" />
+        <NodeLayout
+          Size="129.6,41.6"
+          Id="Package\DimCategory Container\DimCategory_Delete\Row Count"
+          TopLeft="416.999993786216,237.999996453524" />
+        <EdgeLayout
+          Id="Package\DimCategory Container\DimCategory_Delete.Paths[Row Count Output 1]"
+          TopLeft="482.099993912876,279.599996453524">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,48.3999986588956"
+              Start="0,0"
+              End="0,40.8999986588956">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.8999986588956" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DimCategory Container\DimCategory_Delete.Paths[OLE DB Source Output]"
+          TopLeft="480.599993816018,105.599999046326">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,39.399998793006"
+              Start="0,0"
+              End="0,31.899998793006">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.899998793006" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DimCategory Container\DimCategory_Delete.Paths[Lookup Match Output]"
+          TopLeft="481.599993726611,186.599997839332">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,51.399998614192"
+              Start="0,0"
+              End="0,43.899998614192">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.899998614192" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,16.145311807096,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <TaskHost
+    design-time-name="Package\DimCategory Container\DimCategory_Insert_Update">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Command"
+          TopLeft="495.188891587655,282.033332240581" />
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source"
+          TopLeft="350.56667163372,17.7222220400967" />
+        <NodeLayout
+          Size="160.8,41.6"
+          Id="Package\DimCategory Container\DimCategory_Insert_Update\Insert Row Count"
+          TopLeft="192.300000596046,205.366666716337" />
+        <NodeLayout
+          Size="166.4,41.6"
+          Id="Package\DimCategory Container\DimCategory_Insert_Update\Update Row Count"
+          TopLeft="496.611103792985,202.033333432674" />
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\DimCategory Container\DimCategory_Insert_Update\Insert Destination"
+          TopLeft="186.833337306976,280.922221146027" />
+        <NodeLayout
+          Size="208,41.6"
+          Id="Package\DimCategory Container\DimCategory_Insert_Update\Slowly Changing Dimension"
+          TopLeft="322.477782728275,109.322222189108" />
+        <EdgeLayout
+          Id="Package\DimCategory Container\DimCategory_Insert_Update.Paths[New Output]"
+          TopLeft="393.144449394941,150.922222189108">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-120.444448798895,54.4444445272287"
+              Start="0,0"
+              End="-120.444448798895,46.9444445272287">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.0271416789551" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18.0271416789551"
+                    Point2="0,22.0271416789551"
+                    Point3="-4,22.0271416789551" />
+                  <mssgle:LineSegment
+                    End="-116.444448798895,22.0271416789551" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-116.444448798895,22.0271416789551"
+                    Point2="-120.444448798895,22.0271416789551"
+                    Point3="-120.444448798895,26.0271416789551" />
+                  <mssgle:LineSegment
+                    End="-120.444448798895,46.9444445272287" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-87.3136111181975,27.0271416789551,54.1827734375,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DimCategory Container\DimCategory_Insert_Update.Paths[Changing Attribute Updates Output]"
+          TopLeft="459.811116061608,150.922222189108">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="119.999987731377,51.1111112435659"
+              Start="0,0"
+              End="119.999987731377,43.6111112435659">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.678541190145" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.678541190145"
+                    Point2="0,20.678541190145"
+                    Point3="4,20.678541190145" />
+                  <mssgle:LineSegment
+                    End="115.999987731377,20.678541190145" />
+                  <mssgle:CubicBezierSegment
+                    Point1="115.999987731377,20.678541190145"
+                    Point2="119.999987731377,20.678541190145"
+                    Point3="119.999987731377,24.678541190145" />
+                  <mssgle:LineSegment
+                    End="119.999987731377,43.6111112435659" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-18.5339123843115,25.678541190145,157.0678125,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DimCategory Container\DimCategory_Insert_Update.Paths[Row Count Output 11]"
+          TopLeft="578.69999769032,243.633333432674">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38.399998807907"
+              Start="0,0"
+              End="0,30.899998807907">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.899998807907" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DimCategory Container\DimCategory_Insert_Update.Paths[Row Count Output 1]"
+          TopLeft="270.366668951511,246.966666716337">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.95555442969"
+              Start="0,0"
+              End="0,26.45555442969">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.45555442969" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DimCategory Container\DimCategory_Insert_Update.Paths[OLE DB Source Output]"
+          TopLeft="425.922227180997,59.3222220400967">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.0000001490117"
+              Start="0,0"
+              End="0,42.5000001490117">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.5000001490117" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DimCategory Container\DimCategory_Insert_Update\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DimCategory Container\StgDimCategory_Load">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source"
+          TopLeft="389.999994188547,45.9999993145466" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DimCategory Container\StgDimCategory_Load\OLE DB Destination"
+          TopLeft="384.49999435246,232.499996617436" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\DimCategory Container\StgDimCategory_Load\Derived Column"
+          TopLeft="391.999994158745,133.999998003244" />
+        <EdgeLayout
+          Id="Package\DimCategory Container\StgDimCategory_Load.Paths[OLE DB Source Output]"
+          TopLeft="466.599994173646,87.5999993145466">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,46.3999986886978"
+              Start="0,0"
+              End="0,38.8999986886978">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.8999986886978" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DimCategory Container\StgDimCategory_Load.Paths[Derived Column Output]"
+          TopLeft="469.049994255602,175.599998003244">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,56.8999986141921"
+              Start="0,0"
+              End="0,49.3999986141921">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,49.3999986141921" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DimCategory Container\StgDimCategory_Load\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

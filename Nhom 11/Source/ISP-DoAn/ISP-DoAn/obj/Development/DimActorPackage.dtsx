@@ -1,0 +1,2553 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/21/2026 10:09:24 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LAPTOP-DGNM072L"
+  DTS:CreatorName="LAPTOP-DGNM072L\MinhPhuc"
+  DTS:DTSID="{B6FA0BF8-0593-4600-8A4A-B70D53BDE350}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="1066"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="9"
+  DTS:VersionGUID="{CC129DAD-3954-4999-99F2-03165F1D6881}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.sakila]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{29DB4FFA-7729-4370-9516-0F47A1AABBCC}"
+      DTS:ObjectName="localhost.sakila">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=sakila;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package-{29DB4FFA-7729-4370-9516-0F47A1AABBCC}localhost.sakila;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.sakilaDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{3296AF8E-29EA-43C9-87E8-AC65E787D9C6}"
+      DTS:ObjectName="localhost.sakilaDW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=sakilaDW;Provider=SQLOLEDB.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{3296AF8E-29EA-43C9-87E8-AC65E787D9C6}localhost.sakilaDW;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DB7ECA4A-EEE6-4CEF-9856-5A8A96A10E39}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="DimActorDeleteRows">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{89816D2B-22D5-4E3E-AD3D-217E3072F718}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="DimActorInsertRows">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BC106E51-9C73-4383-8808-8A05E9744A5E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="DimActorUpdateRows">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{91E76480-8B63-4071-9EB2-C43672E017E5}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="LastETLTime">
+      <DTS:VariableValue
+        DTS:DataType="7">4/21/2026 10:11:26 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{2CB3AF0D-D06A-472F-A459-373D0AA69EF8}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="StartTime">
+      <DTS:VariableValue
+        DTS:DataType="7">4/21/2026 10:11:40 PM</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DimActor Container"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{cd02ffe3-cc91-40b1-a421-075268a6b072}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DimActor Container">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\DimActor Container\DimActor_Delete"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{8d29281e-8568-4cbb-a7b3-32e531d3e892}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DimActor_Delete"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\DimActor Container\DimActor_Delete\Lookup"
+                  componentClassID="Microsoft.Lookup"
+                  contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+                  description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+                  name="Lookup"
+                  usesDispositions="true"
+                  version="6">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the SQL statement that generates the lookup table."
+                      expressionType="Notify"
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[DimActor]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                      expressionType="Notify"
+                      name="SqlCommandParam"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[DimActor]) [refTable]
+where [refTable].[ActorAlternateKey] = ?</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the type of connection used to access the reference dataset."
+                      name="ConnectionType"
+                      typeConverter="LookupConnectionType">0</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the cache type of the lookup table."
+                      name="CacheType"
+                      typeConverter="CacheType">0</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                      name="NoMatchBehavior"
+                      typeConverter="LookupNoMatchBehavior">1</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                      name="NoMatchCachePercentage">0</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                      name="MaxMemoryUsage">25</property>
+                    <property
+                      dataType="System.Int64"
+                      description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                      name="MaxMemoryUsage64">25</property>
+                    <property
+                      dataType="System.String"
+                      description="Indicates whether to reference metadata in an XML format."
+                      name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ActorKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ActorAlternateKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="FirstName" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1258"/&gt;&lt;referenceColumn name="LastName" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1258"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                      name="ParameterMap">#{Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[actor_id]};</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                      name="TreatDuplicateKeysAsError">false</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\DimActor Container\DimActor_Delete\Lookup.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakilaDW]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakilaDW]"
+                      description="Connection manager used to access lookup data."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\DimActor Container\DimActor_Delete\Lookup.Inputs[Lookup Input]"
+                      name="Lookup Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\Lookup.Inputs[Lookup Input].Columns[actor_id]"
+                          cachedDataType="i4"
+                          cachedName="actor_id"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[actor_id]">
+                          <properties>
+                            <property
+                              dataType="System.String"
+                              description="Specifies the column in the reference table that a column joins."
+                              name="JoinToReferenceColumn">ActorAlternateKey</property>
+                            <property
+                              dataType="System.Null"
+                              description="Specifies the column in the reference table from which a column is copied."
+                              name="CopyFromReferenceColumn" />
+                          </properties>
+                        </inputColumn>
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Delete\Lookup.Outputs[Lookup Match Output]"
+                      errorOrTruncationOperation="Lookup"
+                      exclusionGroup="1"
+                      name="Lookup Match Output"
+                      synchronousInputId="Package\DimActor Container\DimActor_Delete\Lookup.Inputs[Lookup Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Delete\Lookup.Outputs[Lookup No Match Output]"
+                      description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                      exclusionGroup="1"
+                      name="Lookup No Match Output"
+                      synchronousInputId="Package\DimActor Container\DimActor_Delete\Lookup.Inputs[Lookup Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Delete\Lookup.Outputs[Lookup Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Lookup Error Output"
+                      synchronousInputId="Package\DimActor Container\DimActor_Delete\Lookup.Inputs[Lookup Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\DimActor_Delete\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\DimActor_Delete\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\DimActor Container\DimActor_Delete\OLE DB Command"
+                  componentClassID="Microsoft.OLEDBCommand"
+                  contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+                  description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+                  name="OLE DB Command"
+                  usesDispositions="true"
+                  version="2">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      expressionType="Notify"
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">DELETE FROM DimActor WHERE ActorAlternateKey = ?</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\DimActor Container\DimActor_Delete\OLE DB Command.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakilaDW]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakilaDW]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\DimActor Container\DimActor_Delete\OLE DB Command.Inputs[OLE DB Command Input]"
+                      errorOrTruncationOperation="Command Execution"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Command Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Command.Inputs[OLE DB Command Input].Columns[actor_id]"
+                          cachedDataType="i4"
+                          cachedName="actor_id"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Delete\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[actor_id]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                          dataType="i4"
+                          name="Param_0">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">17</property>
+                          </properties>
+                        </externalMetadataColumn>
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Delete\OLE DB Command.Outputs[OLE DB Command Output]"
+                      exclusionGroup="1"
+                      name="OLE DB Command Output"
+                      synchronousInputId="Package\DimActor Container\DimActor_Delete\OLE DB Command.Inputs[OLE DB Command Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Delete\OLE DB Command.Outputs[OLE DB Command Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Command Error Output"
+                      synchronousInputId="Package\DimActor Container\DimActor_Delete\OLE DB Command.Inputs[OLE DB Command Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\DimActor Container\DimActor_Delete\OLE DB Source"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE DB Source"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[DimCategory]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT *
+FROM cdc.dbo_Actor_CT
+WHERE __$operation = 1;</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakila]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakila]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$start_lsn]"
+                          dataType="bytes"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$start_lsn]"
+                          length="10"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$start_lsn]"
+                          name="__$start_lsn"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$end_lsn]"
+                          dataType="bytes"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$end_lsn]"
+                          length="10"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$end_lsn]"
+                          name="__$end_lsn"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$seqval]"
+                          dataType="bytes"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$seqval]"
+                          length="10"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$seqval]"
+                          name="__$seqval"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$operation]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$operation]"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$operation]"
+                          name="__$operation"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$update_mask]"
+                          dataType="bytes"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$update_mask]"
+                          length="128"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$update_mask]"
+                          name="__$update_mask"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_update]"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update]"
+                          name="last_update"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$command_id]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$command_id]"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$command_id]"
+                          name="__$command_id"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[actor_id]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[actor_id]"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[actor_id]"
+                          name="actor_id"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[first_name]"
+                          codePage="1258"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[first_name]"
+                          length="45"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[first_name]"
+                          name="first_name"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_name]"
+                          codePage="1258"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_name]"
+                          length="45"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_name]"
+                          name="last_name"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$start_lsn]"
+                          dataType="bytes"
+                          length="10"
+                          name="__$start_lsn" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$end_lsn]"
+                          dataType="bytes"
+                          length="10"
+                          name="__$end_lsn" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$seqval]"
+                          dataType="bytes"
+                          length="10"
+                          name="__$seqval" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$operation]"
+                          dataType="i4"
+                          name="__$operation" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$update_mask]"
+                          dataType="bytes"
+                          length="128"
+                          name="__$update_mask" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_update]"
+                          dataType="dbTimeStamp"
+                          name="last_update" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$command_id]"
+                          dataType="i4"
+                          name="__$command_id" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[actor_id]"
+                          dataType="i4"
+                          name="actor_id" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[first_name]"
+                          codePage="1258"
+                          dataType="str"
+                          length="45"
+                          name="first_name" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_name]"
+                          codePage="1258"
+                          dataType="str"
+                          length="45"
+                          name="last_name" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$start_lsn]"
+                          dataType="bytes"
+                          length="10"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$start_lsn]"
+                          name="__$start_lsn" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$end_lsn]"
+                          dataType="bytes"
+                          length="10"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$end_lsn]"
+                          name="__$end_lsn" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$seqval]"
+                          dataType="bytes"
+                          length="10"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$seqval]"
+                          name="__$seqval" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$operation]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$operation]"
+                          name="__$operation" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$update_mask]"
+                          dataType="bytes"
+                          length="128"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$update_mask]"
+                          name="__$update_mask" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[actor_id]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[actor_id]"
+                          name="actor_id" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[first_name]"
+                          codePage="1258"
+                          dataType="str"
+                          length="45"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[first_name]"
+                          name="first_name" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_name]"
+                          codePage="1258"
+                          dataType="str"
+                          length="45"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_name]"
+                          name="last_name" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_update]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_update]"
+                          name="last_update" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$command_id]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$command_id]"
+                          name="__$command_id" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\DimActor Container\DimActor_Delete\Row Count"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+                  name="Row Count">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable to hold the row count."
+                      name="VariableName">User::DimActorDeleteRows</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\DimActor Container\DimActor_Delete\Row Count.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Delete\Row Count.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\DimActor Container\DimActor_Delete\Row Count.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\DimActor Container\DimActor_Delete.Paths[Lookup Match Output]"
+                  endId="Package\DimActor Container\DimActor_Delete\Row Count.Inputs[Row Count Input 1]"
+                  name="Lookup Match Output"
+                  startId="Package\DimActor Container\DimActor_Delete\Lookup.Outputs[Lookup Match Output]" />
+                <path
+                  refId="Package\DimActor Container\DimActor_Delete.Paths[OLE DB Source Output]"
+                  endId="Package\DimActor Container\DimActor_Delete\Lookup.Inputs[Lookup Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\DimActor Container\DimActor_Delete\OLE DB Source.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\DimActor Container\DimActor_Delete.Paths[Row Count Output 1]"
+                  endId="Package\DimActor Container\DimActor_Delete\OLE DB Command.Inputs[OLE DB Command Input]"
+                  name="Row Count Output 1"
+                  startId="Package\DimActor Container\DimActor_Delete\Row Count.Outputs[Row Count Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\DimActor Container\DimActor_Insert_Update"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{a8a852db-f4eb-4359-a8a0-a2e6221eea86}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DimActor_Insert_Update"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\DimActor Container\DimActor_Insert_Update\Insert Destination"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="Insert Destination"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[DimActor]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">0</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\DimActor Container\DimActor_Insert_Update\Insert Destination.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakilaDW]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakilaDW]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\DimActor Container\DimActor_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input].Columns[ActorID]"
+                          cachedDataType="i4"
+                          cachedName="ActorID"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ActorAlternateKey]"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[ActorID]" />
+                        <inputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input].Columns[FirstName]"
+                          cachedCodepage="1258"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="FirstName"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[FirstName]"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[FirstName]" />
+                        <inputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input].Columns[LastName]"
+                          cachedCodepage="1258"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="LastName"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[LastName]"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[LastName]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ActorKey]"
+                          dataType="i4"
+                          name="ActorKey" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ActorAlternateKey]"
+                          dataType="i4"
+                          name="ActorAlternateKey" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[FirstName]"
+                          codePage="1258"
+                          dataType="str"
+                          length="50"
+                          name="FirstName" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[LastName]"
+                          codePage="1258"
+                          dataType="str"
+                          length="50"
+                          name="LastName" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Insert_Update\Insert Destination.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\DimActor Container\DimActor_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\DimActor Container\DimActor_Insert_Update\Insert Row Count"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+                  name="Insert Row Count">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable to hold the row count."
+                      name="VariableName">User::DimActorInsertRows</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\DimActor Container\DimActor_Insert_Update\Insert Row Count.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Insert_Update\Insert Row Count.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\DimActor Container\DimActor_Insert_Update\Insert Row Count.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command"
+                  componentClassID="Microsoft.OLEDBCommand"
+                  contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+                  description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+                  name="OLE DB Command"
+                  usesDispositions="true"
+                  version="2">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      expressionType="Notify"
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimActor] SET [FirstName] = ?,[LastName] = ? WHERE [ActorAlternateKey] = ?</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakilaDW]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakilaDW]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input]"
+                      errorOrTruncationOperation="Command Execution"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Command Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input].Columns[ActorID]"
+                          cachedDataType="i4"
+                          cachedName="ActorID"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[ActorID]" />
+                        <inputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input].Columns[FirstName]"
+                          cachedCodepage="1258"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="FirstName"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[FirstName]" />
+                        <inputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input].Columns[LastName]"
+                          cachedCodepage="1258"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="LastName"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[LastName]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                          codePage="1258"
+                          dataType="str"
+                          length="50"
+                          name="Param_0">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">65</property>
+                          </properties>
+                        </externalMetadataColumn>
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                          codePage="1258"
+                          dataType="str"
+                          length="50"
+                          name="Param_1">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">65</property>
+                          </properties>
+                        </externalMetadataColumn>
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                          dataType="i4"
+                          name="Param_2">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">81</property>
+                          </properties>
+                        </externalMetadataColumn>
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command.Outputs[OLE DB Command Output]"
+                      exclusionGroup="1"
+                      name="OLE DB Command Output"
+                      synchronousInputId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command.Outputs[OLE DB Command Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Command Error Output"
+                      synchronousInputId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE DB Source"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[StgDimActor]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT * FROM StgDimActor WHERE LastUpdate &gt; ISNULL(?, '1900-01-01');</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">0</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping">"Parameter0:Input",{6F16BDC6-C1DD-4D77-BDFD-C48A87954670};</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakilaDW]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakilaDW]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[LastUpdate]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[LastUpdate]"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[LastUpdate]"
+                          name="LastUpdate"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[ActorID]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ActorID]"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[ActorID]"
+                          name="ActorID"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[FirstName]"
+                          codePage="1258"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FirstName]"
+                          length="50"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[FirstName]"
+                          name="FirstName"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[LastName]"
+                          codePage="1258"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[LastName]"
+                          length="50"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[LastName]"
+                          name="LastName"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[LastUpdate]"
+                          dataType="dbTimeStamp"
+                          name="LastUpdate" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ActorID]"
+                          dataType="i4"
+                          name="ActorID" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FirstName]"
+                          codePage="1258"
+                          dataType="str"
+                          length="50"
+                          name="FirstName" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[LastName]"
+                          codePage="1258"
+                          dataType="str"
+                          length="50"
+                          name="LastName" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ActorID]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ActorID]"
+                          name="ActorID" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FirstName]"
+                          codePage="1258"
+                          dataType="str"
+                          length="50"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FirstName]"
+                          name="FirstName" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[LastName]"
+                          codePage="1258"
+                          dataType="str"
+                          length="50"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[LastName]"
+                          name="LastName" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[LastUpdate]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[LastUpdate]"
+                          name="LastUpdate" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension"
+                  componentClassID="Microsoft.SCD"
+                  contactInfo="Slowly Changing Dimension;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+                  description="Updates a SQL Server Analysis Services data warehouse dimension. Update dimension records that are already present and  insert dimension records that aren't. For example, update the DimProduct table of the AdventureWorksDW OLAP database with data from the Products table in the AdventureWorks OLTP database."
+                  name="Slowly Changing Dimension"
+                  version="3">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the SELECT statement used to create a schema rowset."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [ActorAlternateKey], [FirstName], [LastName] FROM [dbo].[DimActor]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the WHERE clause in the SELECT statement that selects the current row among rows with identical business keys."
+                      name="CurrentRowWhere"></property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether historical attribute updates are directed to the transformation output for changing attribute updates."
+                      name="UpdateChangingAttributeHistory">true</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the transformation fails when columns with fixed attributes contain changes."
+                      name="FailOnFixedAttributeChange">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the column name for the inferred member."
+                      name="InferredMemberIndicator"></property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether inferred member updates are detected."
+                      name="EnableInferredMember">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the transformation fails when a lookup of an existing record fails."
+                      name="FailOnLookupFailure">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies that all rows in the input are new or the transformation detects the change type."
+                      name="IncomingRowChangeType"
+                      typeConverter="IncomingRowChangeType">1</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Connections[LookupConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakilaDW]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakilaDW]"
+                      description="Defines the connection to use for lookups in the dimension table"
+                      name="LookupConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]"
+                      name="Slowly Changing Dimension Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[ActorID]"
+                          cachedDataType="i4"
+                          cachedName="ActorID"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[ActorAlternateKey]"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[ActorID]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              name="ColumnType"
+                              typeConverter="ColumnType">1</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[FirstName]"
+                          cachedCodepage="1258"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="FirstName"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[FirstName]"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[FirstName]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              name="ColumnType"
+                              typeConverter="ColumnType">2</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[LastName]"
+                          cachedCodepage="1258"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="LastName"
+                          externalMetadataColumnId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[LastName]"
+                          lineageId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output].Columns[LastName]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              name="ColumnType"
+                              typeConverter="ColumnType">2</property>
+                          </properties>
+                        </inputColumn>
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[ActorAlternateKey]"
+                          dataType="i4"
+                          name="ActorAlternateKey" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[FirstName]"
+                          codePage="1258"
+                          dataType="str"
+                          length="50"
+                          name="FirstName" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[LastName]"
+                          codePage="1258"
+                          dataType="str"
+                          length="50"
+                          name="LastName" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Outputs[Unchanged Output]"
+                      description="Unchanged rows"
+                      exclusionGroup="1"
+                      name="Unchanged Output"
+                      synchronousInputId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Outputs[New Output]"
+                      description="New rows"
+                      exclusionGroup="1"
+                      name="New Output"
+                      synchronousInputId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Outputs[Fixed Attribute Output]"
+                      description="Rows with changes in columns tagged FixedAttribute"
+                      exclusionGroup="1"
+                      name="Fixed Attribute Output"
+                      synchronousInputId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Outputs[Changing Attribute Updates Output]"
+                      description="These rows contain new information for ChangingAttribute (Type 1) column changes"
+                      exclusionGroup="1"
+                      name="Changing Attribute Updates Output"
+                      synchronousInputId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Outputs[Historical Attribute Inserts Output]"
+                      description="HistoricalAttribute (Type 2) changes result in these new rows"
+                      exclusionGroup="2"
+                      name="Historical Attribute Inserts Output"
+                      synchronousInputId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Outputs[Inferred Member Updates Output]"
+                      description="Information to update unpopulated initial dimension row"
+                      exclusionGroup="1"
+                      name="Inferred Member Updates Output"
+                      synchronousInputId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\DimActor Container\DimActor_Insert_Update\Update Row Count"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+                  name="Update Row Count">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable to hold the row count."
+                      name="VariableName">User::DimActorUpdateRows</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\DimActor Container\DimActor_Insert_Update\Update Row Count.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\DimActor Container\DimActor_Insert_Update\Update Row Count.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\DimActor Container\DimActor_Insert_Update\Update Row Count.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\DimActor Container\DimActor_Insert_Update.Paths[Changing Attribute Updates Output]"
+                  endId="Package\DimActor Container\DimActor_Insert_Update\Update Row Count.Inputs[Row Count Input 1]"
+                  name="Changing Attribute Updates Output"
+                  startId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Outputs[Changing Attribute Updates Output]" />
+                <path
+                  refId="Package\DimActor Container\DimActor_Insert_Update.Paths[New Output]"
+                  endId="Package\DimActor Container\DimActor_Insert_Update\Insert Row Count.Inputs[Row Count Input 1]"
+                  name="New Output"
+                  startId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Outputs[New Output]" />
+                <path
+                  refId="Package\DimActor Container\DimActor_Insert_Update.Paths[OLE DB Source Output]"
+                  endId="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\DimActor Container\DimActor_Insert_Update.Paths[Row Count Output 1]"
+                  endId="Package\DimActor Container\DimActor_Insert_Update\Insert Destination.Inputs[OLE DB Destination Input]"
+                  name="Row Count Output 1"
+                  startId="Package\DimActor Container\DimActor_Insert_Update\Insert Row Count.Outputs[Row Count Output 1]" />
+                <path
+                  refId="Package\DimActor Container\DimActor_Insert_Update.Paths[Row Count Output 11]"
+                  endId="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command.Inputs[OLE DB Command Input]"
+                  name="Row Count Output 1"
+                  startId="Package\DimActor Container\DimActor_Insert_Update\Update Row Count.Outputs[Row Count Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\DimActor Container\Get_LastETLTime_DimActor"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{f5a52125-bcff-41e1-9fed-ac2b51db08d2}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Get_LastETLTime_DimActor"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{3296AF8E-29EA-43C9-87E8-AC65E787D9C6}"
+              SQLTask:SqlStatementSource="SELECT MAX(LastPackageRun) AS LastETLTime&#xA;FROM ControlTable&#xA;WHERE Entity = 'DimActor';"
+              SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ResultBinding
+                SQLTask:ResultName="LastETLTime"
+                SQLTask:DtsVariableName="User::LastETLTime" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\DimActor Container\Insert_ControlTable_DimActor"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{fbffe406-3558-424c-8d56-aebf77e39f2c}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Insert_ControlTable_DimActor"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{3296AF8E-29EA-43C9-87E8-AC65E787D9C6}"
+              SQLTask:SqlStatementSource="DECLARE @RowsEffected INT;&#xA;DECLARE @INFO VARCHAR(50);&#xA;&#xA;DECLARE @insertRows INT;&#xA;DECLARE @updateRows INT;&#xA;DECLARE @deleteRows INT;&#xA;&#xA;SET @insertRows = ?;&#xA;SET @updateRows = ?;&#xA;SET @deleteRows = ?;&#xA;&#xA;SET @RowsEffected = &#xA;    ISNULL(@insertRows, 0) + &#xA;    ISNULL(@updateRows, 0) + &#xA;    ISNULL(@deleteRows, 0);&#xA;&#xA;IF @RowsEffected = 0&#xA;    SET @INFO = 'No changes';&#xA;ELSE&#xA;    SET @INFO = 'Load Success';&#xA;&#xA;INSERT INTO ControlTable (&#xA;    Entity,&#xA;    RowsEffected,&#xA;    INFO&#xA;)&#xA;VALUES (&#xA;    'DimActor',&#xA;    @RowsEffected,&#xA;    @INFO&#xA;);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="NewParameterName"
+                SQLTask:DtsVariableName="User::DimActorInsertRows"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="0" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="NewParameterName"
+                SQLTask:DtsVariableName="User::DimActorUpdateRows"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="NewParameterName"
+                SQLTask:DtsVariableName="User::DimActorDeleteRows"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="2" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\DimActor Container\StgDimActor_Load"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{b9497d66-5101-4a24-ad6e-0207d3debfa2}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="StgDimActor_Load"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\DimActor Container\StgDimActor_Load\Derived Column"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                  name="Derived Column"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\DimActor Container\StgDimActor_Load\Derived Column.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\Derived Column.Inputs[Derived Column Input].Columns[first_name]"
+                          cachedCodepage="1258"
+                          cachedDataType="str"
+                          cachedLength="45"
+                          cachedName="first_name"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[first_name]"
+                          truncationRowDisposition="FailComponent"
+                          usageType="readWrite">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[LTRIM]([RTRIM](#{Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[first_name]}))</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">LTRIM(RTRIM(first_name))</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\Derived Column.Inputs[Derived Column Input].Columns[last_name]"
+                          cachedCodepage="1258"
+                          cachedDataType="str"
+                          cachedLength="45"
+                          cachedName="last_name"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_name]"
+                          truncationRowDisposition="FailComponent"
+                          usageType="readWrite">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[LTRIM]([RTRIM](#{Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_name]}))</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">LTRIM(RTRIM(last_name))</property>
+                          </properties>
+                        </inputColumn>
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\DimActor Container\StgDimActor_Load\Derived Column.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\DimActor Container\StgDimActor_Load\Derived Column.Inputs[Derived Column Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\DimActor Container\StgDimActor_Load\Derived Column.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\DimActor Container\StgDimActor_Load\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\StgDimActor_Load\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\StgDimActor_Load\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE DB Destination"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[StgDimActor]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakilaDW]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakilaDW]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[actor_id]"
+                          cachedDataType="i4"
+                          cachedName="actor_id"
+                          externalMetadataColumnId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ActorID]"
+                          lineageId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[actor_id]" />
+                        <inputColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[first_name]"
+                          cachedCodepage="1258"
+                          cachedDataType="str"
+                          cachedLength="45"
+                          cachedName="first_name"
+                          externalMetadataColumnId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FirstName]"
+                          lineageId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[first_name]" />
+                        <inputColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[last_name]"
+                          cachedCodepage="1258"
+                          cachedDataType="str"
+                          cachedLength="45"
+                          cachedName="last_name"
+                          externalMetadataColumnId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LastName]"
+                          lineageId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_name]" />
+                        <inputColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[last_update]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="last_update"
+                          externalMetadataColumnId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LastUpdate]"
+                          lineageId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ActorID]"
+                          dataType="i4"
+                          name="ActorID" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FirstName]"
+                          codePage="1258"
+                          dataType="str"
+                          length="50"
+                          name="FirstName" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LastName]"
+                          codePage="1258"
+                          dataType="str"
+                          length="50"
+                          name="LastName" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LastUpdate]"
+                          dataType="dbTimeStamp"
+                          name="LastUpdate" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\DimActor Container\StgDimActor_Load\OLE DB Source"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE DB Source"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[actor]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT * FROM actor WHERE last_update &gt; ISNULL(?, '1900-01-01')</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping">"Parameter0:Input",{91E76480-8B63-4071-9EB2-C43672E017E5};</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakila]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakila]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[actor_id]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[actor_id]"
+                          lineageId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[actor_id]"
+                          name="actor_id"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[first_name]"
+                          codePage="1258"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[first_name]"
+                          length="45"
+                          lineageId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[first_name]"
+                          name="first_name"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_name]"
+                          codePage="1258"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_name]"
+                          length="45"
+                          lineageId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_name]"
+                          name="last_name"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_update]"
+                          lineageId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update]"
+                          name="last_update"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[actor_id]"
+                          dataType="i4"
+                          name="actor_id" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[first_name]"
+                          codePage="1258"
+                          dataType="str"
+                          length="45"
+                          name="first_name" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_name]"
+                          codePage="1258"
+                          dataType="str"
+                          length="45"
+                          name="last_name" />
+                        <externalMetadataColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_update]"
+                          dataType="dbTimeStamp"
+                          name="last_update" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[actor_id]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[actor_id]"
+                          name="actor_id" />
+                        <outputColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[first_name]"
+                          codePage="1258"
+                          dataType="str"
+                          length="45"
+                          lineageId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[first_name]"
+                          name="first_name" />
+                        <outputColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_name]"
+                          codePage="1258"
+                          dataType="str"
+                          length="45"
+                          lineageId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_name]"
+                          name="last_name" />
+                        <outputColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_update]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_update]"
+                          name="last_update" />
+                        <outputColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\DimActor Container\StgDimActor_Load.Paths[Derived Column Output]"
+                  endId="Package\DimActor Container\StgDimActor_Load\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  name="Derived Column Output"
+                  startId="Package\DimActor Container\StgDimActor_Load\Derived Column.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\DimActor Container\StgDimActor_Load.Paths[OLE DB Source Output]"
+                  endId="Package\DimActor Container\StgDimActor_Load\Derived Column.Inputs[Derived Column Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\DimActor Container\StgDimActor_Load\OLE DB Source.Outputs[OLE DB Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\DimActor Container.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{FA59ADB4-BDBB-4234-8325-A4FF27A8BCEA}"
+          DTS:From="Package\DimActor Container\Get_LastETLTime_DimActor"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\DimActor Container\StgDimActor_Load" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\DimActor Container.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{D70947BE-A614-4109-AA41-A2F98B90ADE3}"
+          DTS:From="Package\DimActor Container\StgDimActor_Load"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\DimActor Container\DimActor_Insert_Update" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\DimActor Container.PrecedenceConstraints[Constraint 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{28129259-0c7a-45ed-a885-2a6f8d4f2ede}"
+          DTS:From="Package\DimActor Container\DimActor_Insert_Update"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 2"
+          DTS:To="Package\DimActor Container\DimActor_Delete" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\DimActor Container.PrecedenceConstraints[Constraint 3]"
+          DTS:CreationName=""
+          DTS:DTSID="{8f94a4eb-47d1-4a59-b2c5-00a03e49c819}"
+          DTS:From="Package\DimActor Container\DimActor_Delete"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 3"
+          DTS:To="Package\DimActor Container\Insert_ControlTable_DimActor" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute SQL Task"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{29c4ef9b-3269-4d7b-9181-9010f86b8f58}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute SQL Task"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{3296AF8E-29EA-43C9-87E8-AC65E787D9C6}"
+          SQLTask:SqlStatementSource="USE sakilaDW;&#xA;&#xA;IF OBJECT_ID(N'[dbo].[StgDimActor]', N'U') IS NOT NULL DROP TABLE [dbo].[StgDimActor];&#xA;&#xA;CREATE TABLE StgDimActor (&#xA;    ActorID INT PRIMARY KEY,&#xA;    FirstName VARCHAR(50),&#xA;    LastName VARCHAR(50),&#xA;    LastUpdate DATETIME&#xA;);&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{C7B80DEF-8B0F-4891-A7C7-39373FD1D42E}"
+      DTS:From="Package\Execute SQL Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\DimActor Container" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="157.6,41.6"
+          Id="Package\DimActor Container\DimActor_Delete"
+          TopLeft="496.528572511947,112.208823392839" />
+        <NodeLayout
+          Size="194.4,41.6"
+          Id="Package\DimActor Container\DimActor_Insert_Update"
+          TopLeft="57.9020410400611,109.287394626475" />
+        <NodeLayout
+          Size="209.6,41.6"
+          Id="Package\DimActor Container\Get_LastETLTime_DimActor"
+          TopLeft="60.7081634950137,30.8466383324044" />
+        <NodeLayout
+          Size="220.8,41.6"
+          Id="Package\DimActor Container\Insert_ControlTable_DimActor"
+          TopLeft="57.6214287945661,184.18277271389" />
+        <NodeLayout
+          Size="165.6,41.6"
+          Id="Package\DimActor Container\StgDimActor_Load"
+          TopLeft="492.340817475071,36.0567223564422" />
+        <EdgeLayout
+          Id="Package\DimActor Container.PrecedenceConstraints[Constraint 2]"
+          TopLeft="252.302041040061,131.548109009657">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="244.226531471886,0"
+              Start="0,0"
+              End="236.726531471886,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="236.726531471886,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DimActor Container.PrecedenceConstraints[Constraint 3]"
+          TopLeft="575.328572511947,153.808823392839">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-407.307143717381,30.3739493210506"
+              Start="0,0"
+              End="-407.307143717381,22.8739493210506">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.1869746605253" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.1869746605253"
+                    Point2="0,15.1869746605253"
+                    Point3="-4,15.1869746605253" />
+                  <mssgle:LineSegment
+                    End="-403.307143717381,15.1869746605253" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-403.307143717381,15.1869746605253"
+                    Point2="-407.307143717381,15.1869746605253"
+                    Point3="-407.307143717381,19.1869746605253" />
+                  <mssgle:LineSegment
+                    End="-407.307143717381,22.8739493210506" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DimActor Container.PrecedenceConstraints[Constraint]"
+          TopLeft="270.308163495014,54.2516803444233">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="222.032653980058,0"
+              Start="0,0"
+              End="214.532653980058,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="214.532653980058,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DimActor Container.PrecedenceConstraints[Constraint 1]"
+          TopLeft="575.140817475071,77.6567223564422">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-420.03877643501,31.6306722700328"
+              Start="0,0"
+              End="-420.03877643501,24.1306722700328">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.8153361350164" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.8153361350164"
+                    Point2="0,15.8153361350164"
+                    Point3="-4,15.8153361350164" />
+                  <mssgle:LineSegment
+                    End="-416.03877643501,15.8153361350164" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-416.03877643501,15.8153361350164"
+                    Point2="-420.03877643501,15.8153361350164"
+                    Point3="-420.03877643501,19.8153361350164" />
+                  <mssgle:LineSegment
+                    End="-420.03877643501,24.1306722700328" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="712.8,280.8"
+          Size="712.8,324"
+          Id="Package\DimActor Container"
+          TopLeft="150.00000031931,134.779411646566" />
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\Execute SQL Task"
+          TopLeft="404.571429430526,29.9411764504794" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="485.771429430526,71.5411764504794">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="20.6285708887842,63.238235196087"
+              Start="0,0"
+              End="20.6285708887842,55.738235196087">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.6191175980435" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27.6191175980435"
+                    Point2="0,31.6191175980435"
+                    Point3="4,31.6191175980435" />
+                  <mssgle:LineSegment
+                    End="16.6285708887842,31.6191175980435" />
+                  <mssgle:CubicBezierSegment
+                    Point1="16.6285708887842,31.6191175980435"
+                    Point2="20.6285708887842,31.6191175980435"
+                    Point3="20.6285708887842,35.6191175980435" />
+                  <mssgle:LineSegment
+                    End="20.6285708887842,55.738235196087" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DimActor Container\DimActor_Delete">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="129.6,41.6"
+          Id="Package\DimActor Container\DimActor_Delete\Row Count"
+          TopLeft="386.999994233251,263.999996066094" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\DimActor Container\DimActor_Delete\OLE DB Command"
+          TopLeft="369.999994486571,353.999994724989" />
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\DimActor Container\DimActor_Delete\OLE DB Source"
+          TopLeft="374.999994412064,89.9999986588955" />
+        <NodeLayout
+          Size="112.8,41.6"
+          Id="Package\DimActor Container\DimActor_Delete\Lookup"
+          TopLeft="396.999994084239,173.599997496605" />
+        <EdgeLayout
+          Id="Package\DimActor Container\DimActor_Delete.Paths[Row Count Output 1]"
+          TopLeft="452.099994359911,305.599996066093">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,48.3999986588956"
+              Start="0,0"
+              End="0,40.8999986588956">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.8999986588956" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DimActor Container\DimActor_Delete.Paths[OLE DB Source Output]"
+          TopLeft="451.599994248152,131.599998658895">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,41.9999988377095"
+              Start="0,0"
+              End="0,34.4999988377095">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.4999988377095" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DimActor Container\DimActor_Delete.Paths[Lookup Match Output]"
+          TopLeft="452.599994158745,215.199997496605">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,48.7999985694886"
+              Start="0,0"
+              End="0,41.2999985694886">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.2999985694886" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,14.8453117847443,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DimActor Container\DimActor_Delete\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DimActor Container\DimActor_Insert_Update">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source"
+          TopLeft="276.900006064773,19.4999997913836" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\DimActor Container\DimActor_Insert_Update\OLE DB Command"
+          TopLeft="424.300003755093,319.699998345971" />
+        <NodeLayout
+          Size="160.8,41.6"
+          Id="Package\DimActor Container\DimActor_Insert_Update\Insert Row Count"
+          TopLeft="131.300001505017,217.699999865889" />
+        <NodeLayout
+          Size="208,41.6"
+          Id="Package\DimActor Container\DimActor_Insert_Update\Slowly Changing Dimension"
+          TopLeft="247.700006064772,121.099999791384" />
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\DimActor Container\DimActor_Insert_Update\Insert Destination"
+          TopLeft="132.500004783273,319.699998345971" />
+        <NodeLayout
+          Size="166.4,41.6"
+          Id="Package\DimActor Container\DimActor_Insert_Update\Update Row Count"
+          TopLeft="424.499993756414,218.699999850988" />
+        <EdgeLayout
+          Id="Package\DimActor Container\DimActor_Insert_Update.Paths[Row Count Output 11]"
+          TopLeft="507.199998755753,260.299999850988">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.3999984949827"
+              Start="0,0"
+              End="0,51.8999984949827">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51.8999984949827" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DimActor Container\DimActor_Insert_Update.Paths[Row Count Output 1]"
+          TopLeft="212.700003144145,259.299999865889">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.3999984800816"
+              Start="0,0"
+              End="0,52.8999984800816">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.8999984800816" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DimActor Container\DimActor_Insert_Update.Paths[OLE DB Source Output]"
+          TopLeft="351.700006064772,61.0999997913836">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DimActor Container\DimActor_Insert_Update.Paths[New Output]"
+          TopLeft="318.366672731439,162.699999791384">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-106.666671226422,55.0000000745058"
+              Start="0,0"
+              End="-106.666671226422,47.5000000745058">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.2519084270902" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18.2519084270902"
+                    Point2="0,22.2519084270902"
+                    Point3="-4,22.2519084270902" />
+                  <mssgle:LineSegment
+                    End="-102.666671226422,22.2519084270902" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-102.666671226422,22.2519084270902"
+                    Point2="-106.666671226422,22.2519084270902"
+                    Point3="-106.666671226422,26.2519084270902" />
+                  <mssgle:LineSegment
+                    End="-106.666671226422,47.5000000745058" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-80.424722331961,27.2519084270902,54.1827734375,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DimActor Container\DimActor_Insert_Update.Paths[Changing Attribute Updates Output]"
+          TopLeft="385.033339398106,162.699999791384">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="122.666654358308,56.0000000596047"
+              Start="0,0"
+              End="122.666654358308,48.5000000596047">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.6564885737332" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18.6564885737332"
+                    Point2="0,22.6564885737332"
+                    Point3="4,22.6564885737332" />
+                  <mssgle:LineSegment
+                    End="118.666654358308,22.6564885737332" />
+                  <mssgle:CubicBezierSegment
+                    Point1="118.666654358308,22.6564885737332"
+                    Point2="122.666654358308,22.6564885737332"
+                    Point3="122.666654358308,26.6564885737332" />
+                  <mssgle:LineSegment
+                    End="122.666654358308,48.5000000596047" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-17.200579070846,27.6564885737332,157.0678125,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DimActor Container\DimActor_Insert_Update\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DimActor Container\StgDimActor_Load">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\DimActor Container\StgDimActor_Load\OLE DB Source"
+          TopLeft="444.999993368983,31.9999995231629" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\DimActor Container\StgDimActor_Load\Derived Column"
+          TopLeft="445.999993354082,114.999998286366" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DimActor Container\StgDimActor_Load\OLE DB Destination"
+          TopLeft="437.999993473292,201.999996989965" />
+        <EdgeLayout
+          Id="Package\DimActor Container\StgDimActor_Load.Paths[OLE DB Source Output]"
+          TopLeft="521.099993361533,73.5999995231629">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,41.3999987632036"
+              Start="0,0"
+              End="0,33.8999987632036">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.8999987632036" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DimActor Container\StgDimActor_Load.Paths[Derived Column Output]"
+          TopLeft="522.799993413687,156.599998286366">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,45.399998703599"
+              Start="0,0"
+              End="0,37.899998703599">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.899998703599" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DimActor Container\StgDimActor_Load\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

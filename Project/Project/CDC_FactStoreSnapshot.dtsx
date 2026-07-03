@@ -1,0 +1,2041 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/19/2026 2:35:03 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LAPTOP-LLL4HL9N"
+  DTS:CreatorName="LAPTOP-LLL4HL9N\MINHTUNG"
+  DTS:DTSID="{FFBB1CB0-994E-468B-8350-2E8AFA1BAD3C}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{54829900-D4C5-4159-B64C-68BD45092AB0}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8F10DF21-DDD0-442D-887F-9BABECB41133}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FromLSN_FactStore">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{29B77EF7-2207-493D-A43C-4D65F4D5DF99}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ToLSN_FactStore">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_CDC_Fact_StoreSnapshot"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{5A923810-886C-4BE8-BB67-8016C53C37B4}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_CDC_Fact_StoreSnapshot"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_CDC_Fact_StoreSnapshot\CMD Delete FactStoreSnapshot"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="CMD Delete FactStoreSnapshot"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">DELETE FROM dbo.FactStoreSnapshot
+WHERE StoreKey = ?
+  AND DateKey = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\CMD Delete FactStoreSnapshot.Connections[OleDbConnection]"
+                  connectionManagerID="{EF451B94-BA6E-4165-80E2-E3E85287E0E0}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.SakilaDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\CMD Delete FactStoreSnapshot.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\CMD Delete FactStoreSnapshot.Inputs[OLE DB Command Input].Columns[StoreKey]"
+                      cachedDataType="i4"
+                      cachedName="StoreKey"
+                      cachedSortKeyPosition="2"
+                      externalMetadataColumnId="Package\DFT_CDC_Fact_StoreSnapshot\CMD Delete FactStoreSnapshot.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[StoreKey]" />
+                    <inputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\CMD Delete FactStoreSnapshot.Inputs[OLE DB Command Input].Columns[DateKey]"
+                      cachedDataType="i4"
+                      cachedName="DateKey"
+                      cachedSortKeyPosition="1"
+                      externalMetadataColumnId="Package\DFT_CDC_Fact_StoreSnapshot\CMD Delete FactStoreSnapshot.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[DateKey]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\CMD Delete FactStoreSnapshot.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="i4"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\CMD Delete FactStoreSnapshot.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      dataType="i4"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\CMD Delete FactStoreSnapshot.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\DFT_CDC_Fact_StoreSnapshot\CMD Delete FactStoreSnapshot.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\CMD Delete FactStoreSnapshot.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\DFT_CDC_Fact_StoreSnapshot\CMD Delete FactStoreSnapshot.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\CMD Delete FactStoreSnapshot.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\CMD Delete FactStoreSnapshot.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\CMD Delete FactStoreSnapshot.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\CMD Delete FactStoreSnapshot.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_CDC_Fact_StoreSnapshot\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Data Conversion.Inputs[Data Conversion Input].Columns[rental_date]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="rental_date"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[rental_date]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\DFT_CDC_Fact_StoreSnapshot\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Data Conversion.Outputs[Data Conversion Output].Columns[RentalDateOnly]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Data Conversion.Outputs[Data Conversion Output].Columns[RentalDateOnly]"
+                      name="RentalDateOnly"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[rental_date]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\DFT_CDC_Fact_StoreSnapshot\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup DimDate"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    DateKey,
+    FullDate
+FROM dbo.DimDate;</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT
+    DateKey,
+    FullDate
+FROM dbo.DimDate;) [refTable]
+where [refTable].[FullDate] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="DateKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="FullDate" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT_CDC_Fact_StoreSnapshot\Data Conversion.Outputs[Data Conversion Output].Columns[RentalDateOnly]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate.Connections[OleDbConnection]"
+                  connectionManagerID="{EF451B94-BA6E-4165-80E2-E3E85287E0E0}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.SakilaDW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate.Inputs[Lookup Input].Columns[RentalDateOnly]"
+                      cachedDataType="dbDate"
+                      cachedName="RentalDateOnly"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Data Conversion.Outputs[Data Conversion Output].Columns[RentalDateOnly]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">FullDate</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate.Outputs[Lookup Match Output].Columns[DateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate.Outputs[Lookup Match Output].Columns[DateKey]"
+                      name="DateKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">DateKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup DimStore"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    StoreKey,
+    StoreAlternativeKey
+FROM dbo.DimStore;</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT
+    StoreKey,
+    StoreAlternativeKey
+FROM dbo.DimStore;) [refTable]
+where [refTable].[StoreAlternativeKey] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="StoreKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="StoreAlternativeKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[store_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore.Connections[OleDbConnection]"
+                  connectionManagerID="{EF451B94-BA6E-4165-80E2-E3E85287E0E0}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.SakilaDW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore.Inputs[Lookup Input].Columns[store_id]"
+                      cachedDataType="i4"
+                      cachedName="store_id"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[store_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">StoreAlternativeKey</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore.Outputs[Lookup Match Output].Columns[StoreKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore.Outputs[Lookup Match Output].Columns[StoreKey]"
+                      name="StoreKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">StoreKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup Rebuild Agg Store"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    i.store_id,
+    CAST(r.rental_date AS DATE) AS RentalDate,
+    COUNT(*) AS DailyRentals,
+    SUM(p.amount) AS DailyRevenue
+FROM rental r
+JOIN inventory i
+    ON r.inventory_id = i.inventory_id
+LEFT JOIN payment p
+    ON r.rental_id = p.rental_id
+GROUP BY
+    i.store_id,
+    CAST(r.rental_date AS DATE)</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT
+    i.store_id,
+    CAST(r.rental_date AS DATE) AS RentalDate,
+    COUNT(*) AS DailyRentals,
+    SUM(p.amount) AS DailyRevenue
+FROM rental r
+JOIN inventory i
+    ON r.inventory_id = i.inventory_id
+LEFT JOIN payment p
+    ON r.rental_id = p.rental_id
+GROUP BY
+    i.store_id,
+    CAST(r.rental_date AS DATE)) [refTable]
+where [refTable].[store_id] = ? and [refTable].[RentalDate] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="store_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="RentalDate" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="DailyRentals" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="DailyRevenue" dataType="DT_NUMERIC" length="0" precision="38" scale="2" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[store_id]};#{Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[RentalDateOnly]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Connections[OleDbConnection]"
+                  connectionManagerID="{A8FB439B-04E6-4ED0-81A4-15591A82ACD4}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.sakila]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Inputs[Lookup Input].Columns[store_id]"
+                      cachedDataType="i4"
+                      cachedName="store_id"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[store_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">store_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Inputs[Lookup Input].Columns[RentalDateOnly]"
+                      cachedDataType="dbDate"
+                      cachedName="RentalDateOnly"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[RentalDateOnly]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">RentalDate</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Outputs[Lookup Match Output].Columns[DailyRentals]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Outputs[Lookup Match Output].Columns[DailyRentals]"
+                      name="DailyRentals"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">DailyRentals</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Outputs[Lookup Match Output].Columns[DailyRevenue]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Outputs[Lookup Match Output].Columns[DailyRevenue]"
+                      name="DailyRevenue"
+                      precision="38"
+                      scale="2"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">DailyRevenue</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_CDC_Fact_StoreSnapshot\Multicast"
+              componentClassID="Microsoft.Multicast"
+              contactInfo="Multicast;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Distributes every input row to every row in one or more outputs. For example, branch your data flow to make a copy of data so that some values can be masked before sharing with external partners."
+              name="Multicast">
+              <inputs>
+                <input
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Multicast.Inputs[Multicast Input 1]"
+                  name="Multicast Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Multicast.Outputs[Multicast Output 1]"
+                  deleteOutputOnPathDetached="true"
+                  name="Multicast Output 1"
+                  synchronousInputId="Package\DFT_CDC_Fact_StoreSnapshot\Multicast.Inputs[Multicast Input 1]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Multicast.Outputs[Multicast Output 2]"
+                  deleteOutputOnPathDetached="true"
+                  name="Multicast Output 2"
+                  synchronousInputId="Package\DFT_CDC_Fact_StoreSnapshot\Multicast.Inputs[Multicast Input 1]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Multicast.Outputs[Multicast Output 3]"
+                  dangling="true"
+                  deleteOutputOnPathDetached="true"
+                  name="Multicast Output 3"
+                  synchronousInputId="Package\DFT_CDC_Fact_StoreSnapshot\Multicast.Inputs[Multicast Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[FactStoreSnapshot]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{EF451B94-BA6E-4165-80E2-E3E85287E0E0}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.SakilaDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DateKey]"
+                      cachedDataType="i4"
+                      cachedName="DateKey"
+                      cachedSortKeyPosition="1"
+                      externalMetadataColumnId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[DateKey]" />
+                    <inputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[StoreKey]"
+                      cachedDataType="i4"
+                      cachedName="StoreKey"
+                      cachedSortKeyPosition="2"
+                      externalMetadataColumnId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[StoreKey]"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[StoreKey]" />
+                    <inputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DailyRentals]"
+                      cachedDataType="i4"
+                      cachedName="DailyRentals"
+                      externalMetadataColumnId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DailyRentals]"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Outputs[Lookup Match Output].Columns[DailyRentals]" />
+                    <inputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DailyRevenue]"
+                      cachedDataType="numeric"
+                      cachedName="DailyRevenue"
+                      cachedPrecision="38"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DailyRevenue]"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Outputs[Lookup Match Output].Columns[DailyRevenue]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[StoreKey]"
+                      dataType="i4"
+                      name="StoreKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DailyRevenue]"
+                      dataType="numeric"
+                      name="DailyRevenue"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DailyRentals]"
+                      dataType="i4"
+                      name="DailyRentals" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    ch.__$start_lsn,
+    ch.__$operation,
+    r.rental_id,
+    r.rental_date,
+    i.store_id
+FROM cdc.fn_cdc_get_all_changes_dbo_rental(
+    ISNULL(
+        (
+            SELECT CASE
+                     WHEN w.LastEndLSN IS NULL
+                          THEN sys.fn_cdc_get_min_lsn('dbo_rental')
+                     ELSE sys.fn_cdc_increment_lsn(w.LastEndLSN)
+                   END
+            FROM SakilaDW.dbo.CDC_Watermark w
+            WHERE w.EntityName = 'FactStoreSnapshot'
+        ),
+        sys.fn_cdc_get_min_lsn('dbo_rental')
+    ),
+    sys.fn_cdc_get_max_lsn(),
+    'all'
+) AS ch
+JOIN dbo.rental AS r
+    ON ch.rental_id = r.rental_id
+JOIN dbo.inventory AS i
+    ON r.inventory_id = i.inventory_id
+WHERE ch.__$operation IN (2,4);</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="{A8FB439B-04E6-4ED0-81A4-15591A82ACD4}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.sakila]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$start_lsn]"
+                      dataType="bytes"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$start_lsn]"
+                      length="10"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$start_lsn]"
+                      name="__$start_lsn"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$operation]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$operation]"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$operation]"
+                      name="__$operation"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[rental_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[rental_id]"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[rental_id]"
+                      name="rental_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[rental_date]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[rental_date]"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[rental_date]"
+                      name="rental_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[store_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[store_id]"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[store_id]"
+                      name="store_id"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$start_lsn]"
+                      dataType="bytes"
+                      length="10"
+                      name="__$start_lsn" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[__$operation]"
+                      dataType="i4"
+                      name="__$operation" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[rental_id]"
+                      dataType="i4"
+                      name="rental_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[rental_date]"
+                      dataType="dbTimeStamp"
+                      name="rental_date" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[store_id]"
+                      dataType="i4"
+                      name="store_id" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$start_lsn]"
+                      dataType="bytes"
+                      length="10"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$start_lsn]"
+                      name="__$start_lsn" />
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$operation]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[__$operation]"
+                      name="__$operation" />
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[rental_id]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[rental_id]"
+                      name="rental_id" />
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[rental_date]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[rental_date]"
+                      name="rental_date" />
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[store_id]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[store_id]"
+                      name="store_id" />
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_CDC_Fact_StoreSnapshot\Sort"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by 'customer id' before it is written to a flat file and delivered to another department. Note: We do not recommend this transformation for large data flows."
+              name="Sort"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                  name="EliminateDuplicates">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the maximum number of threads to use for sorting."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Inputs[Sort Input]"
+                  name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Inputs[Sort Input].Columns[__$start_lsn]"
+                      cachedDataType="bytes"
+                      cachedLength="10"
+                      cachedName="__$start_lsn"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$start_lsn]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Inputs[Sort Input].Columns[__$operation]"
+                      cachedDataType="i4"
+                      cachedName="__$operation"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$operation]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Inputs[Sort Input].Columns[rental_id]"
+                      cachedDataType="i4"
+                      cachedName="rental_id"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[rental_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Inputs[Sort Input].Columns[rental_date]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="rental_date"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[rental_date]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Inputs[Sort Input].Columns[store_id]"
+                      cachedDataType="i4"
+                      cachedName="store_id"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[store_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Inputs[Sort Input].Columns[RentalDateOnly]"
+                      cachedDataType="dbDate"
+                      cachedName="RentalDateOnly"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Data Conversion.Outputs[Data Conversion Output].Columns[RentalDateOnly]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Inputs[Sort Input].Columns[DateKey]"
+                      cachedDataType="i4"
+                      cachedName="DateKey"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate.Outputs[Lookup Match Output].Columns[DateKey]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Inputs[Sort Input].Columns[StoreKey]"
+                      cachedDataType="i4"
+                      cachedName="StoreKey"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore.Outputs[Lookup Match Output].Columns[StoreKey]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">2</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output]"
+                  isSorted="true"
+                  name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[__$start_lsn]"
+                      dataType="bytes"
+                      length="10"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[__$start_lsn]"
+                      name="__$start_lsn">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$start_lsn]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[__$operation]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[__$operation]"
+                      name="__$operation">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[__$operation]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[rental_id]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[rental_id]"
+                      name="rental_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[rental_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[rental_date]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[rental_date]"
+                      name="rental_date">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[rental_date]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[store_id]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[store_id]"
+                      name="store_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output].Columns[store_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[RentalDateOnly]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[RentalDateOnly]"
+                      name="RentalDateOnly">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT_CDC_Fact_StoreSnapshot\Data Conversion.Outputs[Data Conversion Output].Columns[RentalDateOnly]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[DateKey]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[DateKey]"
+                      name="DateKey"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate.Outputs[Lookup Match Output].Columns[DateKey]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[StoreKey]"
+                      dataType="i4"
+                      lineageId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output].Columns[StoreKey]"
+                      name="StoreKey"
+                      sortKeyPosition="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore.Outputs[Lookup Match Output].Columns[StoreKey]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_CDC_Fact_StoreSnapshot.Paths[Data Conversion Output]"
+              endId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate.Inputs[Lookup Input]"
+              name="Data Conversion Output"
+              startId="Package\DFT_CDC_Fact_StoreSnapshot\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\DFT_CDC_Fact_StoreSnapshot.Paths[Lookup Match Output]"
+              endId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT_CDC_Fact_StoreSnapshot.Paths[Lookup Match Output1]"
+              endId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Inputs[Sort Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT_CDC_Fact_StoreSnapshot.Paths[Lookup Match Output2]"
+              endId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT_CDC_Fact_StoreSnapshot.Paths[Multicast Output 1]"
+              endId="Package\DFT_CDC_Fact_StoreSnapshot\CMD Delete FactStoreSnapshot.Inputs[OLE DB Command Input]"
+              name="Multicast Output 1"
+              startId="Package\DFT_CDC_Fact_StoreSnapshot\Multicast.Outputs[Multicast Output 1]" />
+            <path
+              refId="Package\DFT_CDC_Fact_StoreSnapshot.Paths[Multicast Output 2]"
+              endId="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store.Inputs[Lookup Input]"
+              name="Multicast Output 2"
+              startId="Package\DFT_CDC_Fact_StoreSnapshot\Multicast.Outputs[Multicast Output 2]" />
+            <path
+              refId="Package\DFT_CDC_Fact_StoreSnapshot.Paths[OLE DB Source Output]"
+              endId="Package\DFT_CDC_Fact_StoreSnapshot\Data Conversion.Inputs[Data Conversion Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT_CDC_Fact_StoreSnapshot.Paths[Sort Output]"
+              endId="Package\DFT_CDC_Fact_StoreSnapshot\Multicast.Inputs[Multicast Input 1]"
+              name="Sort Output"
+              startId="Package\DFT_CDC_Fact_StoreSnapshot\Sort.Outputs[Sort Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Get FromLSN FactStore"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{4C9ADA09-0B07-4317-A3CA-972631683B34}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Get FromLSN FactStore"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A8FB439B-04E6-4ED0-81A4-15591A82ACD4}"
+          SQLTask:SqlStatementSource="DECLARE @LastEndLSN VARBINARY(10);&#xA;DECLARE @FromLSNHex VARCHAR(50);&#xA;&#xA;SELECT @LastEndLSN = LastEndLSN&#xA;FROM SakilaDW.dbo.CDC_Watermark&#xA;WHERE EntityName = 'FactStoreSnapshot';&#xA;&#xA;IF @LastEndLSN IS NULL&#xA;BEGIN&#xA;    SET @FromLSNHex = master.dbo.fn_varbintohexstr(sys.fn_cdc_get_min_lsn('dbo_rental'));&#xA;END&#xA;ELSE&#xA;BEGIN&#xA;    SET @FromLSNHex = master.dbo.fn_varbintohexstr(sys.fn_cdc_increment_lsn(@LastEndLSN));&#xA;END&#xA;&#xA;SELECT ISNULL(@FromLSNHex, '0x00000000000000000000') AS FromLSNHex;"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::FromLSN_FactStore" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Get ToLSN FactStore"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{6D175BBB-C472-4880-8F06-D98363E95976}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Get ToLSN FactStore"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A8FB439B-04E6-4ED0-81A4-15591A82ACD4}"
+          SQLTask:SqlStatementSource="DECLARE @ToLSNHex VARCHAR(50);&#xA;&#xA;SET @ToLSNHex = master.dbo.fn_varbintohexstr(sys.fn_cdc_get_max_lsn());&#xA;&#xA;SELECT ISNULL(@ToLSNHex, '0x00000000000000000000') AS ToLSNHex;"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::ToLSN_FactStore" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Update Watermark"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{DF8BFB4C-978F-4FFC-B38F-EC5680EEF55C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Update Watermark"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EF451B94-BA6E-4165-80E2-E3E85287E0E0}"
+          SQLTask:SqlStatementSource="DECLARE @FromLSNHex VARCHAR(50);&#xA;DECLARE @ToLSNHex   VARCHAR(50);&#xA;&#xA;SET @FromLSNHex = ?;&#xA;SET @ToLSNHex   = ?;&#xA;&#xA;UPDATE dbo.CDC_Watermark&#xA;SET&#xA;    LastStartLSN = CONVERT(VARBINARY(10), @FromLSNHex, 1),&#xA;    LastEndLSN   = CONVERT(VARBINARY(10), @ToLSNHex, 1),&#xA;    LastRunTime  = GETDATE(),&#xA;    LastStatus   = 'SUCCESS',&#xA;    LastInfo     = 'CDC FactStoreSnapshot success'&#xA;WHERE EntityName = 'FactStoreSnapshot';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::FromLSN_FactStore"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="50" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::ToLSN_FactStore"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="50" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{745631CD-CFC1-403D-B2DA-5C6B02EE8CB3}"
+      DTS:From="Package\SQL Get FromLSN FactStore"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SQL Get ToLSN FactStore" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{AC9708A1-974F-4518-B096-7A79C51D77BD}"
+      DTS:From="Package\SQL Get ToLSN FactStore"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\DFT_CDC_Fact_StoreSnapshot" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{E96CA5C7-B30D-4A15-988A-4702562C42E4}"
+      DTS:From="Package\DFT_CDC_Fact_StoreSnapshot"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\SQL Update Watermark" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="223.2,41.6"
+          Id="Package\DFT_CDC_Fact_StoreSnapshot"
+          TopLeft="200.000000425747,244.705882138447" />
+        <NodeLayout
+          Size="210.4,41.6"
+          Id="Package\SQL Get FromLSN FactStore"
+          TopLeft="212.142857594454,53.5294117177853" />
+        <NodeLayout
+          Size="198.4,41.6"
+          Id="Package\SQL Get ToLSN FactStore"
+          TopLeft="212.142857594454,154.470588099895" />
+        <NodeLayout
+          Size="189.6,41.6"
+          Id="Package\SQL Update Watermark"
+          TopLeft="222.142857615741,336.470587940364" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="314.342857594454,95.1294117177853">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.3411763821094"
+              Start="0,0"
+              End="0,51.8411763821094">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51.8411763821094" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="311.4714290101,196.070588099895">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,48.6352940385523"
+              Start="0,0"
+              End="0,41.1352940385523">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.1352940385523" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="314.271429020744,286.305882138447">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.1647058019174"
+              Start="0,0"
+              End="0,42.6647058019174">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.6647058019174" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT_CDC_Fact_StoreSnapshot">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="97.6,41.6"
+          Id="Package\DFT_CDC_Fact_StoreSnapshot\Sort"
+          TopLeft="362.244898730308,451.176470192762" />
+        <NodeLayout
+          Size="159.2,41.6"
+          Id="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore"
+          TopLeft="338.775510925246,342.620167815292" />
+        <NodeLayout
+          Size="156.8,41.6"
+          Id="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate"
+          TopLeft="336.42857214474,225.838655312613" />
+        <NodeLayout
+          Size="200,41.6"
+          Id="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store"
+          TopLeft="89.6683675378192,471.224789665204" />
+        <NodeLayout
+          Size="120,41.6"
+          Id="Package\DFT_CDC_Fact_StoreSnapshot\Multicast"
+          TopLeft="351.020408910496,525.126050040015" />
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source"
+          TopLeft="331.938776216815,23.7378151536282" />
+        <NodeLayout
+          Size="224.8,41.6"
+          Id="Package\DFT_CDC_Fact_StoreSnapshot\CMD Delete FactStoreSnapshot"
+          TopLeft="548.724490964009,445.142856914957" />
+        <NodeLayout
+          Size="155.2,41.6"
+          Id="Package\DFT_CDC_Fact_StoreSnapshot\Data Conversion"
+          TopLeft="329.89795988594,134.073949510696" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination"
+          TopLeft="102.704081851283,307.331932522754" />
+        <EdgeLayout
+          Id="Package\DFT_CDC_Fact_StoreSnapshot.Paths[Sort Output]"
+          TopLeft="411.032653820402,492.776470192762">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.3495798472537"
+              Start="0,0"
+              End="0,24.8495798472537">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.8495798472537" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_CDC_Fact_StoreSnapshot.Paths[OLE DB Source Output]"
+          TopLeft="407.118368051377,65.3378151536282">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,68.7361343570676"
+              Start="0,0"
+              End="0,61.2361343570676">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,61.2361343570676" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_CDC_Fact_StoreSnapshot.Paths[Multicast Output 2]"
+          TopLeft="351.020408910496,545.926050040015">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-61.3520413726768,-53.9012603748106"
+              Start="0,0"
+              End="-53.8520413726768,-53.9012603748106">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-26.6760206863384,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-26.6760206863384,0"
+                    Point2="-30.6760206863384,0"
+                    Point3="-30.6760206863384,-4" />
+                  <mssgle:LineSegment
+                    End="-30.6760206863384,-49.9012603748106" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-30.6760206863384,-49.9012603748106"
+                    Point2="-30.6760206863384,-53.9012603748106"
+                    Point3="-34.6760206863384,-53.9012603748106" />
+                  <mssgle:LineSegment
+                    End="-53.8520413726768,-53.9012603748106" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_CDC_Fact_StoreSnapshot.Paths[Multicast Output 1]"
+          TopLeft="429.687075577163,525.126050040015">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="231.437415386846,-38.3831931250582"
+              Start="0,0"
+              End="231.437415386846,-30.8831931250582">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-11.6563024589053" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-11.6563024589053"
+                    Point2="0,-15.6563024589053"
+                    Point3="4,-15.6563024589053" />
+                  <mssgle:LineSegment
+                    End="227.437415386846,-15.6563024589053" />
+                  <mssgle:CubicBezierSegment
+                    Point1="227.437415386846,-15.6563024589053"
+                    Point2="231.437415386846,-15.6563024589053"
+                    Point3="231.437415386846,-19.6563024589053" />
+                  <mssgle:LineSegment
+                    End="231.437415386846,-30.8831931250582" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_CDC_Fact_StoreSnapshot.Paths[Lookup Match Output2]"
+          TopLeft="188.786224694551,471.224789665204">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-122.292857142451"
+              Start="0,0"
+              End="0,-114.792857142451">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-114.792857142451" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,-63.2011160712254,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_CDC_Fact_StoreSnapshot.Paths[Lookup Match Output1]"
+          TopLeft="414.710204827777,384.220167815292">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,66.9563023774698"
+              Start="0,0"
+              End="0,59.4563023774698">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,59.4563023774698" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,23.9234636887349,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_CDC_Fact_StoreSnapshot.Paths[Lookup Match Output]"
+          TopLeft="416.602041534993,267.438655312613">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,75.1815125026785"
+              Start="0,0"
+              End="0,67.6815125026785">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,67.6815125026785" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,28.0360687513393,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_CDC_Fact_StoreSnapshot.Paths[Data Conversion Output]"
+          TopLeft="411.16326601534,175.673949510696">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.1647058019176"
+              Start="0,0"
+              End="0,42.6647058019176">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.6647058019176" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimStore">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_CDC_Fact_StoreSnapshot\Lookup DimDate">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_CDC_Fact_StoreSnapshot\Lookup Rebuild Agg Store">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_CDC_Fact_StoreSnapshot\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

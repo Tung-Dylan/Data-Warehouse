@@ -1,0 +1,611 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/18/2026 9:34:45 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="THIENLAPTOP"
+  DTS:CreatorName="THIENLAPTOP\Thien"
+  DTS:DTSID="{B244CD3B-DE70-4391-B743-5A927ED776E1}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="1066"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="7"
+  DTS:VersionGUID="{A0435FB7-A64D-4AB8-9D16-83496B96F314}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.sakila]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{487CBAFE-AE95-4CFA-89DD-3CC697840474}"
+      DTS:ObjectName="localhost.sakila">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=sakila;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{487CBAFE-AE95-4CFA-89DD-3CC697840474}localhost.sakila;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.sakilaDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A8BDAE6B-02AD-4689-99EC-BD76B96E7AE8}"
+      DTS:ObjectName="localhost.sakilaDW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=sakilaDW;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{A8BDAE6B-02AD-4689-99EC-BD76B96E7AE8}localhost.sakilaDW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load FactStaffPerformance"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{E0015C60-5E61-4C8B-8C6B-49642DCA1EB7}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load FactStaffPerformance"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load FactStaffPerformance\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[FactStaffPerformance]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1258</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactStaffPerformance\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.sakilaDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.sakilaDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[StaffKey]"
+                      cachedDataType="i4"
+                      cachedName="StaffKey"
+                      externalMetadataColumnId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[StaffKey]"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].Columns[StaffKey]" />
+                    <inputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DateKey]"
+                      cachedDataType="i4"
+                      cachedName="DateKey"
+                      externalMetadataColumnId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].Columns[DateKey]" />
+                    <inputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[StoreKey]"
+                      cachedDataType="i4"
+                      cachedName="StoreKey"
+                      externalMetadataColumnId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[StoreKey]"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].Columns[StoreKey]" />
+                    <inputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TotalRentals]"
+                      cachedDataType="i4"
+                      cachedName="TotalRentals"
+                      externalMetadataColumnId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TotalRentals]"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalRentals]" />
+                    <inputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TotalRevenue]"
+                      cachedDataType="numeric"
+                      cachedName="TotalRevenue"
+                      cachedPrecision="38"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TotalRevenue]"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalRevenue]" />
+                    <inputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[AvgRevenuePerRental]"
+                      cachedDataType="numeric"
+                      cachedName="AvgRevenuePerRental"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AvgRevenuePerRental]"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].Columns[AvgRevenuePerRental]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[StaffKey]"
+                      dataType="i4"
+                      name="StaffKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[StoreKey]"
+                      dataType="i4"
+                      name="StoreKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TotalRentals]"
+                      dataType="i4"
+                      name="TotalRentals" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TotalRevenue]"
+                      dataType="numeric"
+                      name="TotalRevenue"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AvgRevenuePerRental]"
+                      dataType="numeric"
+                      name="AvgRevenuePerRental"
+                      precision="18"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactStaffPerformance\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactStaffPerformance\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    dst.StaffKey                                        AS StaffKey,
+    CONVERT(INT, FORMAT(p.payment_date, 'yyyyMMdd'))    AS DateKey,
+    ds.StoreKey                                         AS StoreKey,
+    COUNT(r.rental_id)                                  AS TotalRentals,
+    SUM(p.amount)                                       AS TotalRevenue,
+    SUM(p.amount) / NULLIF(COUNT(r.rental_id), 0)      AS AvgRevenuePerRental
+FROM sakila.dbo.payment p
+JOIN sakila.dbo.rental r        ON p.rental_id    = r.rental_id
+JOIN sakila.dbo.inventory i     ON r.inventory_id = i.inventory_id
+JOIN SakilaDW.dbo.DimStaff dst  ON p.staff_id     = dst.StaffAlternativeKey
+    AND dst.IsCurrent = 1
+JOIN SakilaDW.dbo.DimStore ds   ON i.store_id     = ds.StoreAlternativeKey
+GROUP BY
+    dst.StaffKey,
+    CONVERT(INT, FORMAT(p.payment_date, 'yyyyMMdd')),
+    ds.StoreKey</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1258</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactStaffPerformance\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.sakila]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.sakila]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].Columns[StaffKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[StaffKey]"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].Columns[StaffKey]"
+                      name="StaffKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].Columns[DateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DateKey]"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].Columns[DateKey]"
+                      name="DateKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].Columns[StoreKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[StoreKey]"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].Columns[StoreKey]"
+                      name="StoreKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalRentals]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TotalRentals]"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalRentals]"
+                      name="TotalRentals"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalRevenue]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TotalRevenue]"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalRevenue]"
+                      name="TotalRevenue"
+                      precision="38"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].Columns[AvgRevenuePerRental]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AvgRevenuePerRental]"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].Columns[AvgRevenuePerRental]"
+                      name="AvgRevenuePerRental"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[StaffKey]"
+                      dataType="i4"
+                      name="StaffKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[StoreKey]"
+                      dataType="i4"
+                      name="StoreKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TotalRentals]"
+                      dataType="i4"
+                      name="TotalRentals" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TotalRevenue]"
+                      dataType="numeric"
+                      name="TotalRevenue"
+                      precision="38"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AvgRevenuePerRental]"
+                      dataType="numeric"
+                      name="AvgRevenuePerRental"
+                      precision="38"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[StaffKey]"
+                      dataType="i4"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[StaffKey]"
+                      name="StaffKey" />
+                    <outputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DateKey]"
+                      dataType="i4"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DateKey]"
+                      name="DateKey" />
+                    <outputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[StoreKey]"
+                      dataType="i4"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[StoreKey]"
+                      name="StoreKey" />
+                    <outputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TotalRentals]"
+                      dataType="i4"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TotalRentals]"
+                      name="TotalRentals" />
+                    <outputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TotalRevenue]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TotalRevenue]"
+                      name="TotalRevenue"
+                      precision="38"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AvgRevenuePerRental]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AvgRevenuePerRental]"
+                      name="AvgRevenuePerRental"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load FactStaffPerformance.Paths[OLE DB Source Output]"
+              endId="Package\Load FactStaffPerformance\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load FactStaffPerformance\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate FactStaffPerformance"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{CE4865FD-30B6-42F4-BD26-526063DA58CB}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate FactStaffPerformance"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A8BDAE6B-02AD-4689-99EC-BD76B96E7AE8}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.FactStaffPerformance;&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{859FAAB2-73EA-4CA0-9599-44583C8A00F3}"
+      DTS:From="Package\Truncate FactStaffPerformance"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load FactStaffPerformance" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="205.6,41.6"
+          Id="Package\Load FactStaffPerformance"
+          TopLeft="350.000000745058,153.705882218212" />
+        <NodeLayout
+          Size="224,41.6"
+          Id="Package\Truncate FactStaffPerformance"
+          TopLeft="71.4285715806241,154.470588099895" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="295.428571580624,174.888235159053">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="54.571429164434,0"
+              Start="0,0"
+              End="47.071429164434,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="47.071429164434,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load FactStaffPerformance">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\Load FactStaffPerformance\OLE DB Source"
+          TopLeft="117.142857392224,57.3529411261985" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Load FactStaffPerformance\OLE DB Destination"
+          TopLeft="325.714286407646,198.823529237489" />
+        <EdgeLayout
+          Id="Package\Load FactStaffPerformance.Paths[OLE DB Source Output]"
+          TopLeft="191.942857392224,98.9529411261985">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="218.971429015422,99.8705881112902"
+              Start="0,0"
+              End="218.971429015422,92.3705881112902">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.9352940556451" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,45.9352940556451"
+                    Point2="0,49.9352940556451"
+                    Point3="4,49.9352940556451" />
+                  <mssgle:LineSegment
+                    End="214.971429015422,49.9352940556451" />
+                  <mssgle:CubicBezierSegment
+                    Point1="214.971429015422,49.9352940556451"
+                    Point2="218.971429015422,49.9352940556451"
+                    Point3="218.971429015422,53.9352940556451" />
+                  <mssgle:LineSegment
+                    End="218.971429015422,92.3705881112902" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactStaffPerformance\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactStaffPerformance\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

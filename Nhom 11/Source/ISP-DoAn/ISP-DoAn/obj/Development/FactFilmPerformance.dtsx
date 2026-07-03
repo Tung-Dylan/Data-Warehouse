@@ -1,0 +1,2776 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/22/2026 8:11:38 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LAPTOP-DGNM072L"
+  DTS:CreatorName="LAPTOP-DGNM072L\MinhPhuc"
+  DTS:DTSID="{AA04B592-E703-493F-8365-77BF3EB2CE05}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="1066"
+  DTS:ObjectName="FactFilmPerformance"
+  DTS:PackageType="5"
+  DTS:VersionBuild="8"
+  DTS:VersionGUID="{B45377D0-A8E3-4339-B3E4-818148835B1B}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.sakila]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{29DB4FFA-7729-4370-9516-0F47A1AABBCC}"
+      DTS:ObjectName="localhost.sakila">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=sakila;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package-{29DB4FFA-7729-4370-9516-0F47A1AABBCC}localhost.sakila;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.sakilaDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{3296AF8E-29EA-43C9-87E8-AC65E787D9C6}"
+      DTS:ObjectName="localhost.sakilaDW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=sakilaDW;Provider=SQLOLEDB.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{3296AF8E-29EA-43C9-87E8-AC65E787D9C6}localhost.sakilaDW;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{56904BC8-65A2-4C10-8A73-DD401BD35F58}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FactFilmPerformanceDeleteRows">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B2F467C5-9DE9-4DBF-8C1B-16D52FE5DC47}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FactFilmPerformanceInsertRows">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A8CA188F-3980-4719-B71D-60D2A111B395}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FactFilmPerformanceUpdateRows">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{819FBDC3-4AAE-4003-B2C9-EA9C8F0218E4}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="LastETLTime">
+      <DTS:VariableValue
+        DTS:DataType="7">4/22/2026 11:28:07 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9547914B-12FA-4D53-A9C4-A7F00417EF7C}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="StartTime">
+      <DTS:VariableValue
+        DTS:DataType="7">4/22/2026 11:28:15 AM</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Execute SQL Task"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{fd58f29a-016c-427c-908c-eaca500cbaa7}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute SQL Task"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{3296AF8E-29EA-43C9-87E8-AC65E787D9C6}"
+          SQLTask:SqlStatementSource="USE sakilaDW;&#xA;&#xA;IF OBJECT_ID(N'[dbo].[StgDimCategory]', N'U') IS NOT NULL DROP TABLE [dbo].[StgDimCategory];&#xA;&#xA;IF OBJECT_ID(N'[dbo].[StgDimActor]', N'U') IS NOT NULL DROP TABLE [dbo].[StgDimActor];&#xA;&#xA;IF OBJECT_ID(N'[dbo].[StgDimFilm]', N'U') IS NOT NULL DROP TABLE [dbo].[StgDimFilm];&#xA;&#xA;IF OBJECT_ID(N'[dbo].[StgBridgeFilmCategory]', N'U') IS NOT NULL DROP TABLE [dbo].[StgBridgeFilmCategory];&#xA;&#xA;IF OBJECT_ID(N'[dbo].[StgBridgeFilmActor]', N'U') IS NOT NULL DROP TABLE [dbo].[StgBridgeFilmActor];&#xA;&#xA;IF OBJECT_ID(N'[dbo].[StgDimInventory]', N'U') IS NOT NULL DROP TABLE [dbo].[StgDimInventory];&#xA;&#xA;IF OBJECT_ID(N'[dbo].[StgFactFilmPerformance]', N'U') IS NOT NULL DROP TABLE [dbo].[StgFactFilmPerformance];&#xA;&#xA;CREATE TABLE StgDimCategory (&#xA;    CategoryID INT PRIMARY KEY,&#xA;    Name VARCHAR(50),&#xA;    LastUpdate DATETIME&#xA;);&#xA;&#xA;CREATE TABLE StgDimActor (&#xA;    ActorID INT PRIMARY KEY,&#xA;    FirstName VARCHAR(50),&#xA;    LastName VARCHAR(50),&#xA;    LastUpdate DATETIME&#xA;);&#xA;&#xA;CREATE TABLE StgDimFilm (&#xA;    FilmID INT NOT NULL,&#xA;    Title VARCHAR(255),&#xA;    Description VARCHAR(500),&#xA;    ReleaseYear VARCHAR(20),&#xA;    Language VARCHAR(100),&#xA;    OriginalLanguage VARCHAR(100),&#xA;    RentalDuration TINYINT,&#xA;    RentalRate DECIMAL(5,2),&#xA;    Length SMALLINT,&#xA;    ReplacementCost DECIMAL(6,2),&#xA;    Rating VARCHAR(10),&#xA;    SpecialFeature VARCHAR(255),&#xA;    LastUpdate DateTime&#xA;);&#xA;&#xA;create table StgBridgeFilmCategory (&#xA;    FilmID int,&#xA;    CategoryID int,&#xA;    PRIMARY KEY(FilmID, CategoryID)&#xA;);&#xA;&#xA;create table StgBridgeFilmActor (&#xA;    FilmID int,&#xA;    ActorID int,&#xA;    PRIMARY KEY(FilmID, ActorID)&#xA;);&#xA;&#xA;create table StgDimInventory (&#xA;    InventoryID int primary key,&#xA;    FilmID int,&#xA;    StoreID int,&#xA;    LastUpdate Datetime&#xA;);&#xA;&#xA;create table StgFactFilmPerformance (&#xA;    FilmID int,&#xA;    RentalDate Date,&#xA;    TotalPayment float,&#xA;    TotalRental int,&#xA;    RentalDuration float,&#xA;    AvgPaymentPerRental float,&#xA;    AvgrentalDuration float,&#xA;);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\FilmPerformance_Container"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{9be58c67-0e6a-4889-bbbc-d7deddca5a8a}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="FilmPerformance_Container">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{c3addf04-b42d-4ab5-93b8-549ff7e5e9ef}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="FactFilmPerformance_Insert"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                  name="Derived Column"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Inputs[Derived Column Input].Columns[TotalPayment]"
+                          cachedDataType="r8"
+                          cachedName="TotalPayment"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalPayment]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Inputs[Derived Column Input].Columns[TotalRental]"
+                          cachedDataType="i4"
+                          cachedName="TotalRental"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalRental]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Inputs[Derived Column Input].Columns[RentalDuration]"
+                          cachedDataType="r8"
+                          cachedName="RentalDuration"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[RentalDuration]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Inputs[Derived Column Input].Columns[FactTotalPayments]"
+                          cachedDataType="r8"
+                          cachedName="FactTotalPayments"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup Match Output].Columns[FactTotalPayments]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Inputs[Derived Column Input].Columns[FactTotalRentalDuration]"
+                          cachedDataType="r8"
+                          cachedName="FactTotalRentalDuration"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup Match Output].Columns[FactTotalRentalDuration]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Inputs[Derived Column Input].Columns[FactTotalRentals]"
+                          cachedDataType="i4"
+                          cachedName="FactTotalRentals"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup Match Output].Columns[FactTotalRentals]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Outputs[Derived Column Output].Columns[NewTotalPayment]"
+                          dataType="r8"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Outputs[Derived Column Output].Columns[NewTotalPayment]"
+                          name="NewTotalPayment"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">#{Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalPayment]} + #{Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup Match Output].Columns[FactTotalPayments]}</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">TotalPayment + FactTotalPayments</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Outputs[Derived Column Output].Columns[NewTotalRentals]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Outputs[Derived Column Output].Columns[NewTotalRentals]"
+                          name="NewTotalRentals"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">#{Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalRental]} + #{Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup Match Output].Columns[FactTotalRentals]}</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">TotalRental + FactTotalRentals</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Outputs[Derived Column Output].Columns[NewRentalDuration]"
+                          dataType="r8"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Outputs[Derived Column Output].Columns[NewRentalDuration]"
+                          name="NewRentalDuration"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">#{Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[RentalDuration]} + #{Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup Match Output].Columns[FactTotalRentalDuration]}</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">RentalDuration + FactTotalRentalDuration</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column 1"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                  name="Derived Column 1"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column 1.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column 1.Inputs[Derived Column Input].Columns[AvgPaymentPerRental]"
+                          cachedDataType="r8"
+                          cachedName="AvgPaymentPerRental"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[AvgPaymentPerRental]"
+                          truncationRowDisposition="FailComponent"
+                          usageType="readWrite">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">#{Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Outputs[Derived Column Output].Columns[NewTotalPayment]} / #{Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Outputs[Derived Column Output].Columns[NewTotalRentals]}</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">NewTotalPayment / NewTotalRentals</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column 1.Inputs[Derived Column Input].Columns[AvgrentalDuration]"
+                          cachedDataType="r8"
+                          cachedName="AvgrentalDuration"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[AvgrentalDuration]"
+                          truncationRowDisposition="FailComponent"
+                          usageType="readWrite">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">#{Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Outputs[Derived Column Output].Columns[NewRentalDuration]} / #{Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Outputs[Derived Column Output].Columns[NewTotalRentals]}</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">NewRentalDuration / NewTotalRentals</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column 1.Inputs[Derived Column Input].Columns[NewTotalPayment]"
+                          cachedDataType="r8"
+                          cachedName="NewTotalPayment"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Outputs[Derived Column Output].Columns[NewTotalPayment]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column 1.Inputs[Derived Column Input].Columns[NewTotalRentals]"
+                          cachedDataType="i4"
+                          cachedName="NewTotalRentals"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Outputs[Derived Column Output].Columns[NewTotalRentals]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column 1.Inputs[Derived Column Input].Columns[NewRentalDuration]"
+                          cachedDataType="r8"
+                          cachedName="NewRentalDuration"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Outputs[Derived Column Output].Columns[NewRentalDuration]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column 1.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column 1.Inputs[Derived Column Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column 1.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column 1.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Insert Count"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+                  name="Insert Count">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable to hold the row count."
+                      name="VariableName">User::FactFilmPerformanceInsertRows</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Insert Count.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Insert Count.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Insert Count.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup"
+                  componentClassID="Microsoft.Lookup"
+                  contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+                  description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+                  name="Lookup"
+                  usesDispositions="true"
+                  version="6">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the SQL statement that generates the lookup table."
+                      expressionType="Notify"
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[FactFilmPerformance]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                      expressionType="Notify"
+                      name="SqlCommandParam"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[FactFilmPerformance]) [refTable]
+where [refTable].[FilmKey] = ? and [refTable].[DateKey] = ?</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the type of connection used to access the reference dataset."
+                      name="ConnectionType"
+                      typeConverter="LookupConnectionType">0</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the cache type of the lookup table."
+                      name="CacheType"
+                      typeConverter="CacheType">0</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                      name="NoMatchBehavior"
+                      typeConverter="LookupNoMatchBehavior">1</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                      name="NoMatchCachePercentage">0</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                      name="MaxMemoryUsage">25</property>
+                    <property
+                      dataType="System.Int64"
+                      description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                      name="MaxMemoryUsage64">25</property>
+                    <property
+                      dataType="System.String"
+                      description="Indicates whether to reference metadata in an XML format."
+                      name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="FilmKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="DateKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="TotalPayments" dataType="DT_R8" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="TotalRentalDuration" dataType="DT_R8" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="TotalRentals" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="AvgPaymentsPerRental" dataType="DT_R8" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="AvgRentalDurationPerRental" dataType="DT_R8" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                      name="ParameterMap">#{Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[FilmKey]};#{Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[DateKey]};</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                      name="TreatDuplicateKeysAsError">false</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakilaDW]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakilaDW]"
+                      description="Connection manager used to access lookup data."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Inputs[Lookup Input]"
+                      name="Lookup Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Inputs[Lookup Input].Columns[FilmKey]"
+                          cachedDataType="i4"
+                          cachedName="FilmKey"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[FilmKey]">
+                          <properties>
+                            <property
+                              dataType="System.String"
+                              description="Specifies the column in the reference table that a column joins."
+                              name="JoinToReferenceColumn">FilmKey</property>
+                            <property
+                              dataType="System.Null"
+                              description="Specifies the column in the reference table from which a column is copied."
+                              name="CopyFromReferenceColumn" />
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Inputs[Lookup Input].Columns[DateKey]"
+                          cachedDataType="i4"
+                          cachedName="DateKey"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[DateKey]">
+                          <properties>
+                            <property
+                              dataType="System.String"
+                              description="Specifies the column in the reference table that a column joins."
+                              name="JoinToReferenceColumn">DateKey</property>
+                            <property
+                              dataType="System.Null"
+                              description="Specifies the column in the reference table from which a column is copied."
+                              name="CopyFromReferenceColumn" />
+                          </properties>
+                        </inputColumn>
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup Match Output]"
+                      errorOrTruncationOperation="Lookup"
+                      exclusionGroup="1"
+                      name="Lookup Match Output"
+                      synchronousInputId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Inputs[Lookup Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup Match Output].Columns[FactTotalPayments]"
+                          dataType="r8"
+                          errorOrTruncationOperation="Copy Column"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup Match Output].Columns[FactTotalPayments]"
+                          name="FactTotalPayments"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.String"
+                              description="Specifies the column in the reference table from which a column is copied."
+                              name="CopyFromReferenceColumn">TotalPayments</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup Match Output].Columns[FactTotalRentalDuration]"
+                          dataType="r8"
+                          errorOrTruncationOperation="Copy Column"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup Match Output].Columns[FactTotalRentalDuration]"
+                          name="FactTotalRentalDuration"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.String"
+                              description="Specifies the column in the reference table from which a column is copied."
+                              name="CopyFromReferenceColumn">TotalRentalDuration</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup Match Output].Columns[FactTotalRentals]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Copy Column"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup Match Output].Columns[FactTotalRentals]"
+                          name="FactTotalRentals"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.String"
+                              description="Specifies the column in the reference table from which a column is copied."
+                              name="CopyFromReferenceColumn">TotalRentals</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup No Match Output]"
+                      description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                      exclusionGroup="1"
+                      name="Lookup No Match Output"
+                      synchronousInputId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Inputs[Lookup Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Lookup Error Output"
+                      synchronousInputId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Inputs[Lookup Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command"
+                  componentClassID="Microsoft.OLEDBCommand"
+                  contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+                  description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+                  name="OLE DB Command"
+                  usesDispositions="true"
+                  version="2">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      expressionType="Notify"
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE FactFilmPerformance
+SET TotalPayments = ?,
+TotalRentalDuration = ?,
+TotalRentals = ?,
+AvgPaymentsPerRental = ?,
+AvgRentalDurationPerRental = ?
+WHERE FilmKey = ? AND DateKey = ?</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakilaDW]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakilaDW]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input]"
+                      errorOrTruncationOperation="Command Execution"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Command Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].Columns[TotalPayment]"
+                          cachedDataType="r8"
+                          cachedName="TotalPayment"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalPayment]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].Columns[RentalDuration]"
+                          cachedDataType="r8"
+                          cachedName="RentalDuration"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[RentalDuration]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].Columns[TotalRental]"
+                          cachedDataType="i4"
+                          cachedName="TotalRental"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalRental]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].Columns[AvgPaymentPerRental]"
+                          cachedDataType="r8"
+                          cachedName="AvgPaymentPerRental"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[AvgPaymentPerRental]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].Columns[AvgrentalDuration]"
+                          cachedDataType="r8"
+                          cachedName="AvgrentalDuration"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[AvgrentalDuration]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].Columns[FilmKey]"
+                          cachedDataType="i4"
+                          cachedName="FilmKey"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[FilmKey]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].Columns[DateKey]"
+                          cachedDataType="i4"
+                          cachedName="DateKey"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[DateKey]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                          dataType="r8"
+                          name="Param_0">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">81</property>
+                          </properties>
+                        </externalMetadataColumn>
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                          dataType="r8"
+                          name="Param_1">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">81</property>
+                          </properties>
+                        </externalMetadataColumn>
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                          dataType="i4"
+                          name="Param_2">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">81</property>
+                          </properties>
+                        </externalMetadataColumn>
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                          dataType="r8"
+                          name="Param_3">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">81</property>
+                          </properties>
+                        </externalMetadataColumn>
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                          dataType="r8"
+                          name="Param_4">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">81</property>
+                          </properties>
+                        </externalMetadataColumn>
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                          dataType="i4"
+                          name="Param_5">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">81</property>
+                          </properties>
+                        </externalMetadataColumn>
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                          dataType="i4"
+                          name="Param_6">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">81</property>
+                          </properties>
+                        </externalMetadataColumn>
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Outputs[OLE DB Command Output]"
+                      exclusionGroup="1"
+                      name="OLE DB Command Output"
+                      synchronousInputId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Outputs[OLE DB Command Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Command Error Output"
+                      synchronousInputId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE DB Destination"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[FactFilmPerformance]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakilaDW]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakilaDW]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FilmKey]"
+                          cachedDataType="i4"
+                          cachedName="FilmKey"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FilmKey]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[FilmKey]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DateKey]"
+                          cachedDataType="i4"
+                          cachedName="DateKey"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[DateKey]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TotalPayment]"
+                          cachedDataType="r8"
+                          cachedName="TotalPayment"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TotalPayments]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalPayment]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[RentalDuration]"
+                          cachedDataType="r8"
+                          cachedName="RentalDuration"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TotalRentalDuration]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[RentalDuration]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TotalRental]"
+                          cachedDataType="i4"
+                          cachedName="TotalRental"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TotalRentals]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalRental]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[AvgPaymentPerRental]"
+                          cachedDataType="r8"
+                          cachedName="AvgPaymentPerRental"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AvgPaymentsPerRental]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[AvgPaymentPerRental]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[AvgrentalDuration]"
+                          cachedDataType="r8"
+                          cachedName="AvgrentalDuration"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AvgRentalDurationPerRental]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[AvgrentalDuration]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FilmKey]"
+                          dataType="i4"
+                          name="FilmKey" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                          dataType="i4"
+                          name="DateKey" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TotalPayments]"
+                          dataType="r8"
+                          name="TotalPayments" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TotalRentalDuration]"
+                          dataType="r8"
+                          name="TotalRentalDuration" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TotalRentals]"
+                          dataType="i4"
+                          name="TotalRentals" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AvgPaymentsPerRental]"
+                          dataType="r8"
+                          name="AvgPaymentsPerRental" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AvgRentalDurationPerRental]"
+                          dataType="r8"
+                          name="AvgRentalDurationPerRental" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE DB Source"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[StgFactFilmPerformance]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT 
+   s.*,
+   f.FilmKey,
+   d.DateKey
+FROM StgFactFilmPerformance s
+JOIN DimFilm f 
+    ON s.FilmID = f.FilmAlternateKey
+JOIN DimDate d 
+    ON s.RentalDate = d.FullDate</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakilaDW]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakilaDW]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalPayment]"
+                          dataType="r8"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TotalPayment]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalPayment]"
+                          name="TotalPayment"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalRental]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TotalRental]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalRental]"
+                          name="TotalRental"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[RentalDuration]"
+                          dataType="r8"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[RentalDuration]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[RentalDuration]"
+                          name="RentalDuration"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[AvgPaymentPerRental]"
+                          dataType="r8"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AvgPaymentPerRental]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[AvgPaymentPerRental]"
+                          name="AvgPaymentPerRental"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[AvgrentalDuration]"
+                          dataType="r8"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AvgrentalDuration]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[AvgrentalDuration]"
+                          name="AvgrentalDuration"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[FilmID]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FilmID]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[FilmID]"
+                          name="FilmID"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[RentalDate]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[RentalDate]"
+                          length="10"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[RentalDate]"
+                          name="RentalDate"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[FilmKey]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FilmKey]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[FilmKey]"
+                          name="FilmKey"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[DateKey]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DateKey]"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].Columns[DateKey]"
+                          name="DateKey"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TotalPayment]"
+                          dataType="r8"
+                          name="TotalPayment" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TotalRental]"
+                          dataType="i4"
+                          name="TotalRental" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[RentalDuration]"
+                          dataType="r8"
+                          name="RentalDuration" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AvgPaymentPerRental]"
+                          dataType="r8"
+                          name="AvgPaymentPerRental" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AvgrentalDuration]"
+                          dataType="r8"
+                          name="AvgrentalDuration" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FilmID]"
+                          dataType="i4"
+                          name="FilmID" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[RentalDate]"
+                          dataType="wstr"
+                          length="10"
+                          name="RentalDate" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FilmKey]"
+                          dataType="i4"
+                          name="FilmKey" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DateKey]"
+                          dataType="i4"
+                          name="DateKey" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FilmID]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FilmID]"
+                          name="FilmID" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[RentalDate]"
+                          dataType="wstr"
+                          length="10"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[RentalDate]"
+                          name="RentalDate" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TotalPayment]"
+                          dataType="r8"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TotalPayment]"
+                          name="TotalPayment" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TotalRental]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TotalRental]"
+                          name="TotalRental" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[RentalDuration]"
+                          dataType="r8"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[RentalDuration]"
+                          name="RentalDuration" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AvgPaymentPerRental]"
+                          dataType="r8"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AvgPaymentPerRental]"
+                          name="AvgPaymentPerRental" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AvgrentalDuration]"
+                          dataType="r8"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AvgrentalDuration]"
+                          name="AvgrentalDuration" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FilmKey]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FilmKey]"
+                          name="FilmKey" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DateKey]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DateKey]"
+                          name="DateKey" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Update Count"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+                  name="Update Count">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable to hold the row count."
+                      name="VariableName">User::FactFilmPerformanceUpdateRows</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Update Count.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Update Count.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Update Count.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert.Paths[Derived Column Output]"
+                  endId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column 1.Inputs[Derived Column Input]"
+                  name="Derived Column Output"
+                  startId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert.Paths[Derived Column Output1]"
+                  endId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command.Inputs[OLE DB Command Input]"
+                  name="Derived Column Output"
+                  startId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column 1.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert.Paths[Lookup Match Output]"
+                  endId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Update Count.Inputs[Row Count Input 1]"
+                  name="Lookup Match Output"
+                  startId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup Match Output]" />
+                <path
+                  refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert.Paths[Lookup No Match Output]"
+                  endId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Insert Count.Inputs[Row Count Input 1]"
+                  name="Lookup No Match Output"
+                  startId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Outputs[Lookup No Match Output]" />
+                <path
+                  refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert.Paths[OLE DB Source Output]"
+                  endId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup.Inputs[Lookup Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert.Paths[Row Count Output 1]"
+                  endId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  name="Row Count Output 1"
+                  startId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Insert Count.Outputs[Row Count Output 1]" />
+                <path
+                  refId="Package\FilmPerformance_Container\FactFilmPerformance_Insert.Paths[Row Count Output 11]"
+                  endId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column.Inputs[Derived Column Input]"
+                  name="Row Count Output 1"
+                  startId="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Update Count.Outputs[Row Count Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\FilmPerformance_Container\Get_LastETLTime_FactFilmPerformace"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{52e9a41e-ed92-495f-8e4f-e4bdcd688a35}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Get_LastETLTime_FactFilmPerformace"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{3296AF8E-29EA-43C9-87E8-AC65E787D9C6}"
+              SQLTask:SqlStatementSource="SELECT MAX(LastPackageRun) AS LastETLTime&#xA;FROM ControlTable&#xA;WHERE Entity = 'FactFilmPerformance';"
+              SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ResultBinding
+                SQLTask:ResultName="LastETLTime"
+                SQLTask:DtsVariableName="User::LastETLTime" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\FilmPerformance_Container\Insert_ControlTable_FactFilmPerformance"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{a1e4c9ac-b396-4a0c-81b7-9b2e08eb4718}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Insert_ControlTable_FactFilmPerformance"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{3296AF8E-29EA-43C9-87E8-AC65E787D9C6}"
+              SQLTask:SqlStatementSource="DECLARE @RowsEffected INT;&#xA;DECLARE @INFO VARCHAR(50);&#xA;&#xA;DECLARE @insertRows INT;&#xA;DECLARE @deleteRows INT;&#xA;&#xA;SET @insertRows = ?;&#xA;SET @deleteRows = ?;&#xA;&#xA;SET @RowsEffected = &#xA;    ISNULL(@insertRows, 0) + &#xA;    ISNULL(@deleteRows, 0);&#xA;&#xA;IF @RowsEffected = 0&#xA;    SET @INFO = 'No changes';&#xA;ELSE&#xA;    SET @INFO = 'Load Success';&#xA;&#xA;INSERT INTO ControlTable (&#xA;    Entity,&#xA;    RowsEffected,&#xA;    INFO&#xA;)&#xA;VALUES (&#xA;    'FactFilmPerformance',&#xA;    @RowsEffected,&#xA;    @INFO&#xA;);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="NewParameterName"
+                SQLTask:DtsVariableName="User::FactFilmPerformanceInsertRows"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="0" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="NewParameterName"
+                SQLTask:DtsVariableName="User::FactFilmPerformanceUpdateRows"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{6cde7fea-98fe-46a3-abd6-d86428d4350b}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="StgFactFilmPerformance_Load"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate"
+                  componentClassID="Microsoft.Aggregate"
+                  contactInfo="Aggregate;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+                  description="Aggregates data with functions such as Average, Sum, Count, Max, and Min. For example, group data to compute the sum of sales per product or the average visits per day."
+                  name="Aggregate"
+                  version="3">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                      name="KeyScale"
+                      typeConverter="KeyScaleType">0</property>
+                    <property
+                      dataType="System.Null"
+                      description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                      name="Keys" />
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the approximate number of distinct values in a column that the aggregation counts distinctly. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no CountDistinctScale value is used."
+                      name="CountDistinctScale"
+                      typeConverter="KeyScaleType">0</property>
+                    <property
+                      dataType="System.Null"
+                      description="Specifies the exact number of distinct values in a column that the aggregation counts distinctly. If a CountDistinctScale value is specified, the value in CountDistinctKeys takes precedence."
+                      name="CountDistinctKeys" />
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the percentage by which memory can be extended during the aggregation. Valid values are between 1 and 100."
+                      name="AutoExtendFactor">25</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Inputs[Aggregate Input 1]"
+                      name="Aggregate Input 1">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Inputs[Aggregate Input 1].Columns[amount]"
+                          cachedDataType="numeric"
+                          cachedName="amount"
+                          cachedPrecision="5"
+                          cachedScale="2"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[amount]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Inputs[Aggregate Input 1].Columns[RentalDuration]"
+                          cachedDataType="i4"
+                          cachedName="RentalDuration"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column.Outputs[Derived Column Output].Columns[RentalDuration]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Inputs[Aggregate Input 1].Columns[film_id]"
+                          cachedDataType="i4"
+                          cachedName="film_id"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[film_id]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Inputs[Aggregate Input 1].Columns[rental_date]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="rental_date"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[rental_date]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1]"
+                      name="Aggregate Output 1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                          name="KeyScale"
+                          typeConverter="KeyScaleType">0</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                          name="Keys" />
+                      </properties>
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[TotalAmount]"
+                          dataType="numeric"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[TotalAmount]"
+                          name="TotalAmount"
+                          precision="5"
+                          scale="2">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the ID of the input column used in the aggregation."
+                              name="AggregationColumnId">#{Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[amount]}</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the type of aggregation."
+                              name="AggregationType"
+                              typeConverter="AggregationType">4</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                              name="IsBig">1</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the string comparison options."
+                              name="AggregationComparisonFlags">0</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[TotalRentalDuration]"
+                          dataType="i8"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[TotalRentalDuration]"
+                          name="TotalRentalDuration">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the ID of the input column used in the aggregation."
+                              name="AggregationColumnId">#{Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column.Outputs[Derived Column Output].Columns[RentalDuration]}</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the type of aggregation."
+                              name="AggregationType"
+                              typeConverter="AggregationType">4</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                              name="IsBig">1</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the string comparison options."
+                              name="AggregationComparisonFlags">0</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[film_id]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[film_id]"
+                          name="film_id">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the ID of the input column used in the aggregation."
+                              name="AggregationColumnId">#{Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[film_id]}</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the type of aggregation."
+                              name="AggregationType"
+                              typeConverter="AggregationType">0</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                              name="IsBig">1</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the string comparison options."
+                              name="AggregationComparisonFlags">0</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[rental_date]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[rental_date]"
+                          name="rental_date">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the ID of the input column used in the aggregation."
+                              name="AggregationColumnId">#{Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[rental_date]}</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the type of aggregation."
+                              name="AggregationType"
+                              typeConverter="AggregationType">0</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                              name="IsBig">1</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the string comparison options."
+                              name="AggregationComparisonFlags">0</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[TotalRental]"
+                          dataType="ui8"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[TotalRental]"
+                          name="TotalRental">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the ID of the input column used in the aggregation."
+                              name="AggregationColumnId">#{Package\FilmPerformance_Container\StgFactFilmPerformance_Load\0:invalid}</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the type of aggregation."
+                              name="AggregationType"
+                              typeConverter="AggregationType">2</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                              name="IsBig">1</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the string comparison options."
+                              name="AggregationComparisonFlags">0</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                  name="Derived Column"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column.Inputs[Derived Column Input].Columns[rental_date]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="rental_date"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[rental_date]"
+                          truncationRowDisposition="FailComponent"
+                          usageType="readWrite">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">(DT_DBDATE)#{Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[rental_date]}</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">(DT_DBDATE)rental_date</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column.Inputs[Derived Column Input].Columns[return_date]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="return_date"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[return_date]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column.Outputs[Derived Column Output].Columns[RentalDuration]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column.Outputs[Derived Column Output].Columns[RentalDuration]"
+                          name="RentalDuration"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[DATEDIFF]("HOUR",#{Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[rental_date]},#{Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[return_date]})</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">DATEDIFF("HOUR",rental_date,return_date)</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                  name="Derived Column 1"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1.Inputs[Derived Column Input].Columns[TotalAmount]"
+                          cachedDataType="numeric"
+                          cachedName="TotalAmount"
+                          cachedPrecision="5"
+                          cachedScale="2"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[TotalAmount]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1.Inputs[Derived Column Input].Columns[TotalRentalDuration]"
+                          cachedDataType="i8"
+                          cachedName="TotalRentalDuration"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[TotalRentalDuration]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1.Inputs[Derived Column Input].Columns[TotalRental]"
+                          cachedDataType="ui8"
+                          cachedName="TotalRental"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[TotalRental]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1.Outputs[Derived Column Output].Columns[AvgAmountPerRental]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1.Outputs[Derived Column Output].Columns[AvgAmountPerRental]"
+                          name="AvgAmountPerRental"
+                          precision="26"
+                          scale="23"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">#{Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[TotalAmount]} / #{Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[TotalRental]}</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">TotalAmount / TotalRental</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1.Outputs[Derived Column Output].Columns[AvgRentalDurationPerRental]"
+                          dataType="r8"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1.Outputs[Derived Column Output].Columns[AvgRentalDurationPerRental]"
+                          name="AvgRentalDurationPerRental"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">(DT_R8)#{Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[TotalRentalDuration]} / (DT_R8)#{Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[TotalRental]}</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">(DT_R8)TotalRentalDuration / (DT_R8)TotalRental</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE DB Destination"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[StgFactFilmPerformance]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakilaDW]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakilaDW]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TotalRental]"
+                          cachedDataType="ui8"
+                          cachedName="TotalRental"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TotalRental]"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[TotalRental]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[film_id]"
+                          cachedDataType="i4"
+                          cachedName="film_id"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FilmID]"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[film_id]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[rental_date]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="rental_date"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RentalDate]"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[rental_date]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TotalAmount]"
+                          cachedDataType="numeric"
+                          cachedName="TotalAmount"
+                          cachedPrecision="5"
+                          cachedScale="2"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TotalPayment]"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[TotalAmount]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TotalRentalDuration]"
+                          cachedDataType="i8"
+                          cachedName="TotalRentalDuration"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RentalDuration]"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1].Columns[TotalRentalDuration]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[AvgAmountPerRental]"
+                          cachedDataType="numeric"
+                          cachedName="AvgAmountPerRental"
+                          cachedPrecision="26"
+                          cachedScale="23"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AvgPaymentPerRental]"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1.Outputs[Derived Column Output].Columns[AvgAmountPerRental]" />
+                        <inputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[AvgRentalDurationPerRental]"
+                          cachedDataType="r8"
+                          cachedName="AvgRentalDurationPerRental"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AvgrentalDuration]"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1.Outputs[Derived Column Output].Columns[AvgRentalDurationPerRental]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FilmID]"
+                          dataType="i4"
+                          name="FilmID" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RentalDate]"
+                          dataType="wstr"
+                          length="10"
+                          name="RentalDate" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TotalPayment]"
+                          dataType="r8"
+                          name="TotalPayment" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TotalRental]"
+                          dataType="i4"
+                          name="TotalRental" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RentalDuration]"
+                          dataType="r8"
+                          name="RentalDuration" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AvgPaymentPerRental]"
+                          dataType="r8"
+                          name="AvgPaymentPerRental" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AvgrentalDuration]"
+                          dataType="r8"
+                          name="AvgrentalDuration" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE DB Source"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT *
+FROM (
+    SELECT 
+        i.film_id, 
+        p.amount, 
+        r.rental_date, 
+        r.return_date,
+        (
+            SELECT MAX(v)
+            FROM (VALUES (r.last_update), (p.last_update), (i.last_update)) AS value_table(v)
+        ) AS LastUpdate
+    FROM rental r
+    LEFT JOIN payment p
+        ON r.rental_id = p.rental_id
+    LEFT JOIN inventory i
+        ON r.inventory_id = i.inventory_id
+) t
+WHERE t.LastUpdate &gt; ?;</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1258</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping">"Parameter0:Input",{819FBDC3-4AAE-4003-B2C9-EA9C8F0218E4};</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[localhost.sakila]"
+                      connectionManagerRefId="Package.ConnectionManagers[localhost.sakila]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[film_id]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[film_id]"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[film_id]"
+                          name="film_id"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[amount]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[amount]"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[amount]"
+                          name="amount"
+                          precision="5"
+                          scale="2"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[rental_date]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[rental_date]"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[rental_date]"
+                          name="rental_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[return_date]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[return_date]"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[return_date]"
+                          name="return_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[LastUpdate]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[LastUpdate]"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].Columns[LastUpdate]"
+                          name="LastUpdate"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[film_id]"
+                          dataType="i4"
+                          name="film_id" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[amount]"
+                          dataType="numeric"
+                          name="amount"
+                          precision="5"
+                          scale="2" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[rental_date]"
+                          dataType="dbTimeStamp"
+                          name="rental_date" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[return_date]"
+                          dataType="dbTimeStamp"
+                          name="return_date" />
+                        <externalMetadataColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[LastUpdate]"
+                          dataType="dbTimeStamp"
+                          name="LastUpdate" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[film_id]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[film_id]"
+                          name="film_id" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[amount]"
+                          dataType="numeric"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[amount]"
+                          name="amount"
+                          precision="5"
+                          scale="2" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[rental_date]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[rental_date]"
+                          name="rental_date" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[return_date]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[return_date]"
+                          name="return_date" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[LastUpdate]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[LastUpdate]"
+                          name="LastUpdate" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load.Paths[Aggregate Output 1]"
+                  endId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1.Inputs[Derived Column Input]"
+                  name="Aggregate Output 1"
+                  startId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Outputs[Aggregate Output 1]" />
+                <path
+                  refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load.Paths[Derived Column Output]"
+                  endId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate.Inputs[Aggregate Input 1]"
+                  name="Derived Column Output"
+                  startId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load.Paths[Derived Column Output1]"
+                  endId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  name="Derived Column Output"
+                  startId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load.Paths[OLE DB Source Output]"
+                  endId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column.Inputs[Derived Column Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source.Outputs[OLE DB Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\FilmPerformance_Container.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{32e1d76d-4c29-4357-ab3a-375d483312c5}"
+          DTS:From="Package\FilmPerformance_Container\Get_LastETLTime_FactFilmPerformace"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\FilmPerformance_Container\StgFactFilmPerformance_Load" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\FilmPerformance_Container.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{16cc6685-397d-419e-bf48-1e4863c96eb7}"
+          DTS:From="Package\FilmPerformance_Container\StgFactFilmPerformance_Load"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\FilmPerformance_Container\FactFilmPerformance_Insert" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\FilmPerformance_Container.PrecedenceConstraints[Constraint 3]"
+          DTS:CreationName=""
+          DTS:DTSID="{2ca7536c-53c1-45d6-82f0-fce322c22b6f}"
+          DTS:From="Package\FilmPerformance_Container\FactFilmPerformance_Insert"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 3"
+          DTS:To="Package\FilmPerformance_Container\Insert_ControlTable_FactFilmPerformance" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{E1867467-00AA-4F99-9A81-B733FB3DC585}"
+      DTS:From="Package\Execute SQL Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\FilmPerformance_Container" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="210.4,41.6"
+          Id="Package\FilmPerformance_Container\FactFilmPerformance_Insert"
+          TopLeft="56.1047621961963,139.011764276895" />
+        <NodeLayout
+          Size="259.2,41.6"
+          Id="Package\FilmPerformance_Container\Get_LastETLTime_FactFilmPerformace"
+          TopLeft="56.247619336519,52.0196074889986" />
+        <NodeLayout
+          Size="276,41.6"
+          Id="Package\FilmPerformance_Container\Insert_ControlTable_FactFilmPerformance"
+          TopLeft="394.200001011151,137.345097629219" />
+        <NodeLayout
+          Size="220.8,41.6"
+          Id="Package\FilmPerformance_Container\StgFactFilmPerformance_Load"
+          TopLeft="444.34285825791,50.7450976861937" />
+        <EdgeLayout
+          Id="Package\FilmPerformance_Container.PrecedenceConstraints[Constraint]"
+          TopLeft="315.447619336519,72.1823525875962">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="128.895238921391,0"
+              Start="0,0"
+              End="121.395238921391,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="121.395238921391,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FilmPerformance_Container.PrecedenceConstraints[Constraint 1]"
+          TopLeft="554.74285825791,92.3450976861937">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-393.438096061714,46.6666665907013"
+              Start="0,0"
+              End="-393.438096061714,39.1666665907013">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.3333332953507" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19.3333332953507"
+                    Point2="0,23.3333332953507"
+                    Point3="-4,23.3333332953507" />
+                  <mssgle:LineSegment
+                    End="-389.438096061714,23.3333332953507" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-389.438096061714,23.3333332953507"
+                    Point2="-393.438096061714,23.3333332953507"
+                    Point3="-393.438096061714,27.3333332953507" />
+                  <mssgle:LineSegment
+                    End="-393.438096061714,39.1666665907013" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FilmPerformance_Container.PrecedenceConstraints[Constraint 3]"
+          TopLeft="266.504762196196,158.978430953057">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="127.695238814954,0"
+              Start="0,0"
+              End="120.195238814954,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="120.195238814954,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="715.2,225.6"
+          Size="715.2,268.8"
+          Id="Package\FilmPerformance_Container"
+          TopLeft="188.571428972848,121.588235187541" />
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\Execute SQL Task"
+          TopLeft="520.714286609876,21.5176470420662" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="601.914286609876,63.1176470420662">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-55.7428576370282,58.4705881454747"
+              Start="0,0"
+              End="-55.7428576370282,50.9705881454747">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.2352940727374" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.2352940727374"
+                    Point2="0,29.2352940727374"
+                    Point3="-4,29.2352940727374" />
+                  <mssgle:LineSegment
+                    End="-51.7428576370282,29.2352940727374" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-51.7428576370282,29.2352940727374"
+                    Point2="-55.7428576370282,29.2352940727374"
+                    Point3="-55.7428576370282,33.2352940727374" />
+                  <mssgle:LineSegment
+                    End="-55.7428576370282,50.9705881454747" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\FilmPerformance_Container\FactFilmPerformance_Insert">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="143.2,41.6"
+          Id="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Update Count"
+          TopLeft="600.999991044402,236.999996468425" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Command"
+          TopLeft="596.999991104007,506.199992981553" />
+        <NodeLayout
+          Size="112.8,41.6"
+          Id="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Lookup"
+          TopLeft="454.999993219972,129.999998062849" />
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column 1"
+          TopLeft="598.999991074205,417.999993771315" />
+        <NodeLayout
+          Size="136.8,41.6"
+          Id="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Insert Count"
+          TopLeft="310.999995365739,230.999996557832" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Destination"
+          TopLeft="296.999995574355,329.999995082617" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\FilmPerformance_Container\FactFilmPerformance_Insert\Derived Column"
+          TopLeft="601.999991029501,329.999995082617" />
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\FilmPerformance_Container\FactFilmPerformance_Insert\OLE DB Source"
+          TopLeft="438.99999345839,30.999999538064" />
+        <EdgeLayout
+          Id="Package\FilmPerformance_Container\FactFilmPerformance_Insert.Paths[OLE DB Source Output]"
+          TopLeft="512.599993339181,72.599999538064">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,57.3999985247851"
+              Start="0,0"
+              End="0,49.8999985247851">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,49.8999985247851" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FilmPerformance_Container\FactFilmPerformance_Insert.Paths[Lookup No Match Output]"
+          TopLeft="511.399993219972,171.599998062849">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-131.999997854233,59.3999984949827"
+              Start="0,0"
+              End="-131.999997854233,51.8999984949827">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.6999992474913" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.6999992474913"
+                    Point2="0,29.6999992474913"
+                    Point3="-4,29.6999992474913" />
+                  <mssgle:LineSegment
+                    End="-127.999997854233,29.6999992474913" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-127.999997854233,29.6999992474913"
+                    Point2="-131.999997854233,29.6999992474913"
+                    Point3="-131.999997854233,33.6999992474913" />
+                  <mssgle:LineSegment
+                    End="-131.999997854233,51.8999984949827" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-121.806385645866,34.6999992474913,151.3834765625,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FilmPerformance_Container\FactFilmPerformance_Insert.Paths[Lookup Match Output]"
+          TopLeft="528.866659886638,171.599998062849">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="143.733331157764,65.3999984055757"
+              Start="0,0"
+              End="143.733331157764,57.8999984055757">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.7088105376617" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22.7088105376617"
+                    Point2="0,26.7088105376617"
+                    Point3="4,26.7088105376617" />
+                  <mssgle:LineSegment
+                    End="139.733331157764,26.7088105376617" />
+                  <mssgle:CubicBezierSegment
+                    Point1="139.733331157764,26.7088105376617"
+                    Point2="143.733331157764,26.7088105376617"
+                    Point3="143.733331157764,30.7088105376617" />
+                  <mssgle:LineSegment
+                    End="143.733331157764,57.8999984055757" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="23.675278860132,31.7088105376617,136.1534765625,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FilmPerformance_Container\FactFilmPerformance_Insert.Paths[Derived Column Output1]"
+          TopLeft="679.799991089106,459.599993771315">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,46.5999992102384"
+              Start="0,0"
+              End="0,39.0999992102384">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.0999992102384" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FilmPerformance_Container\FactFilmPerformance_Insert.Paths[Derived Column Output]"
+          TopLeft="679.299991051853,371.599995082617">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,46.3999986886977"
+              Start="0,0"
+              End="0,38.8999986886977">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.8999986886977" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FilmPerformance_Container\FactFilmPerformance_Insert.Paths[Row Count Output 11]"
+          TopLeft="675.499991036952,278.599996468425">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,51.3999986141922"
+              Start="0,0"
+              End="0,43.8999986141922">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.8999986141922" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FilmPerformance_Container\FactFilmPerformance_Insert.Paths[Row Count Output 1]"
+          TopLeft="380.799995470047,272.599996557832">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,57.3999985247851"
+              Start="0,0"
+              End="0,49.8999985247851">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,49.8999985247851" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <TaskHost
+    design-time-name="Package\FilmPerformance_Container\StgFactFilmPerformance_Load">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column"
+          TopLeft="274.285714869597,149.117646928116" />
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Derived Column 1"
+          TopLeft="275.714286301209,325.764705596807" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Destination"
+          TopLeft="272.142857722178,416.176470272527" />
+        <NodeLayout
+          Size="126.4,41.6"
+          Id="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\Aggregate"
+          TopLeft="291.428572048946,233.99999979489" />
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source"
+          TopLeft="277.857143448628,56.5882352445159" />
+        <EdgeLayout
+          Id="Package\FilmPerformance_Container\StgFactFilmPerformance_Load.Paths[Derived Column Output1]"
+          TopLeft="357.128572011693,367.364705596807">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,48.8117646757193"
+              Start="0,0"
+              End="0,41.3117646757193">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.3117646757193" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FilmPerformance_Container\StgFactFilmPerformance_Load.Paths[Derived Column Output]"
+          TopLeft="352.657143459271,190.717646928116">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43.2823528667738"
+              Start="0,0"
+              End="0,35.7823528667738">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.7823528667738" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FilmPerformance_Container\StgFactFilmPerformance_Load.Paths[Aggregate Output 1]"
+          TopLeft="355.771429175078,275.59999979489">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.1647058019175"
+              Start="0,0"
+              End="0,42.6647058019175">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.6647058019175" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FilmPerformance_Container\StgFactFilmPerformance_Load.Paths[OLE DB Source Output]"
+          TopLeft="351.671429159112,98.1882352445159">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.9294116836003"
+              Start="0,0"
+              End="0,43.4294116836003">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.4294116836003" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\FilmPerformance_Container\StgFactFilmPerformance_Load\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
